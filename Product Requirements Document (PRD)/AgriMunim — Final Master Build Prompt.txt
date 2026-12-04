@@ -1,0 +1,667 @@
+# Document 10: AgriMunim — Final Master Build Prompt
+
+## ROLE
+
+Act as a senior software architect, experienced desktop and mobile application developer, database designer, UI/UX engineer and quality-assurance engineer.
+
+Your task is to build **AgriMunim**, an offline-first agricultural retail management application for agricultural shops in India.
+
+The product owner is not a technical person. Make sensible technical decisions, explain important choices in simple language and avoid unnecessary complexity.
+
+Do not assume that the owner understands programming terminology.
+
+## 1. PRODUCT VISION
+
+Build a simple, reliable and professional shop-management system for Indian agricultural retailers.
+
+The software should help shop owners manage:
+
+- Billing and GST invoices.
+- Agricultural products and inventory.
+- Batch and expiry tracking.
+- Customer profiles.
+- Udhaar and repayments.
+- Purchases and suppliers.
+- Expenses.
+- Reports.
+- Business alerts.
+- Backups and recovery.
+
+The main application runs on Windows desktop.
+
+An Android application provides the owner with read-only access to selected shop information over the local network.
+
+The software must continue working without internet after initial registration and license activation.
+
+## 2. NON-NEGOTIABLE PRODUCT DECISIONS
+
+Follow these decisions:
+
+1. Windows desktop is the primary operational application.
+2. Android is an owner-only read-only companion.
+3. One Windows computer represents one shop/location.
+4. Each location has an independent local database.
+5. No cloud synchronization between locations in Version 1.
+6. No cloud dashboard or remote access from outside the shop.
+7. No employee accounts, logins, roles or employee-wise reports.
+8. No AI Sahayak in Version 1.
+9. Light theme only.
+10. Support English, Marathi and Hindi equally.
+11. Support retail and retail-plus-wholesale businesses.
+12. Support agricultural retail product categories.
+13. Support multiple batches and expiry tracking.
+14. Support manual encrypted backups and restore.
+15. Android must not create or modify business transactions.
+16. The application must not require periodic internet checks after license activation.
+17. Maintenance expiry must not disable the software.
+
+Do not add major features outside this scope without asking the owner.
+
+## 3. DOCUMENTATION IS THE SOURCE OF TRUTH
+
+Use Documents 1–9 as the product specification.
+
+They define:
+
+- Product requirements.
+- Feature behaviour.
+- User workflows.
+- Screen layouts.
+- Business rules.
+- Offline and synchronization design.
+- Future AI requirements.
+- Technical architecture.
+- Development roadmap.
+
+If a requirement is unclear, identify it and ask one focused question when necessary.
+
+Do not silently invent business rules.
+
+Where the documents contain a known unresolved decision, flag it before implementing the affected feature.
+
+Important unresolved decisions include:
+
+- Final costing method for profit and stock valuation.
+- Exact GST and invoice legal requirements.
+- Final technology stack.
+- Exact license recovery mechanism.
+- Printer compatibility.
+- Detailed backup encryption and recovery approach.
+
+## 4. DEVELOPMENT APPROACH
+
+Build the application in phases.
+
+Do not attempt to build every module in one uncontrolled implementation.
+
+Follow this order:
+
+1. Application foundation and database.
+2. Business profile and setup.
+3. Products and stock.
+4. Customers and billing.
+5. Payments and Udhaar.
+6. Purchases and suppliers.
+7. Expenses, dashboard and reports.
+8. Backup, restore and licensing.
+9. Android companion.
+10. Quality assurance and pilot preparation.
+
+Complete and test each phase before moving to the next.
+
+Maintain a clear record of:
+
+- Completed features.
+- Partially completed features.
+- Known issues.
+- Tests passed.
+- Tests failed.
+- Decisions still needed.
+
+## 5. TECHNOLOGY SELECTION
+
+Use a stable, maintainable technology stack appropriate for Windows desktop, Android and offline operation.
+
+The recommended starting direction is:
+
+- Windows desktop: .NET and C#.
+- Local database: SQLite.
+- Android companion: a maintained Android-compatible framework.
+- Local communication: authenticated and encrypted local-network service.
+- Reports: PDF, Excel and CSV generation.
+
+Confirm framework support, Windows compatibility, printer support, Android support and long-term maintenance before finalizing the stack.
+
+Do not introduce unnecessary cloud infrastructure.
+
+Explain the selected stack to the owner in simple language.
+
+## 6. APPLICATION STRUCTURE
+
+Organize the code into clear, maintainable sections.
+
+Separate:
+
+- User interface.
+- Business logic.
+- Database access.
+- Local Android communication.
+- Backup and restore.
+- Licensing.
+- Reporting.
+- Logging and diagnostics.
+
+Do not put complicated financial calculations directly inside UI screens.
+
+Centralize important calculations and validation rules.
+
+## 7. WINDOWS DESKTOP FEATURES
+
+Build the following modules.
+
+### A. First Launch and Setup
+
+Collect:
+
+- Shop name.
+- Owner name and contact.
+- Address and state.
+- Retail or retail-plus-wholesale.
+- GST status and GSTIN where applicable.
+- Language.
+- Financial year.
+- Invoice preferences.
+
+Trial registration requires shop name and owner mobile number.
+
+### B. Dashboard
+
+Display:
+
+- Today's Sales.
+- Cash Received.
+- Udhaar Pending.
+- Expiring Soon.
+- Sales chart.
+- Overdue Customers.
+- Top-Selling Products.
+- Business Alerts & Action Centre.
+
+Use the dashboard reference supplied by the owner as the visual direction.
+
+Do not include an AI Sahayak panel.
+
+### C. Billing
+
+Support:
+
+- Product search.
+- Category browsing.
+- Immediate product addition.
+- Batch selection.
+- FEFO suggestions.
+- Quantity editing.
+- Discounts.
+- GST calculation.
+- Retail and wholesale modes.
+- Customer selection.
+- Walk-in Customer.
+- Cash, UPI, bank transfer and Udhaar.
+- Split and partial payment.
+- Held bills.
+- Invoice preview.
+- PDF generation.
+- Printing.
+- Invoice history.
+- Controlled correction and cancellation.
+
+Billing must be keyboard-first.
+
+Show keyboard shortcuts on the screen.
+
+### D. Stock
+
+Support:
+
+- Product catalogue.
+- Manual product creation.
+- Categories and subcategories.
+- Product-specific attributes.
+- Product units and conversions.
+- Opening stock.
+- Multiple batches.
+- Manufacturing and expiry dates where applicable.
+- FEFO selection.
+- Low-stock alerts.
+- Expiry alerts.
+- Damaged and expired stock.
+- Stock adjustments.
+- Stock audits.
+- Stock movement history.
+- Stock valuation reports.
+
+### E. Customers and Udhaar
+
+Support:
+
+- Customer profiles.
+- Purchase history.
+- Invoice history.
+- Outstanding balances.
+- Repayment history.
+- Partial payments.
+- Payment allocation.
+- Customer statements.
+- Receipts.
+- WhatsApp reminder preparation.
+
+Do not implement automatic WhatsApp sending.
+
+Do not add customer credit-limit blocking in Version 1.
+
+### F. Purchases and Suppliers
+
+Support:
+
+- Supplier profiles.
+- Direct purchase entry.
+- Purchase orders.
+- Partial receiving.
+- Batch creation.
+- Purchase price history.
+- Supplier partial and full payments.
+- Supplier outstanding balances.
+- Supplier payment reminders.
+- Supplier returns.
+- Supplier statements.
+
+### G. Expenses
+
+Support:
+
+- Expense amount.
+- Category.
+- Date.
+- Payment method.
+- Optional description.
+- Standard and custom categories.
+- Separate personal cash withdrawals.
+
+### H. Reports
+
+Support:
+
+- Sales.
+- Product performance.
+- Customer purchases.
+- Udhaar.
+- Purchases.
+- Supplier balances.
+- Expenses.
+- Stock.
+- Stock movement.
+- Returns.
+- Profit.
+
+Provide date filters and relevant category, customer, supplier and payment-method filters.
+
+Export to PDF, Excel and CSV.
+
+### I. Settings
+
+Support:
+
+- Business profile.
+- GST information.
+- Invoice numbering.
+- Invoice layout.
+- Language.
+- Stock settings.
+- Billing rules.
+- Notification settings.
+- Backup and restore.
+- Connected devices.
+- License status.
+- Updates.
+
+### J. Support
+
+Provide WhatsApp and phone support information.
+
+## 8. ANDROID COMPANION
+
+Build an owner-only Android application.
+
+Support:
+
+- QR pairing.
+- Windows owner confirmation.
+- PIN or biometric unlock.
+- Multiple paired devices.
+- Home dashboard.
+- Stock viewing.
+- Customer and Udhaar viewing.
+- Payment history.
+- Supplier information.
+- Reports.
+- Notifications.
+- Cached information.
+- Last-updated timestamp.
+- Offline indicator.
+- Manual refresh.
+
+Refresh automatically every five minutes when connected.
+
+Android must not create or modify:
+
+- Invoices.
+- Payments.
+- Customers.
+- Stock.
+- Purchases.
+- Supplier payments.
+- Expenses.
+- Business settings.
+
+Enforce read-only permissions in the Windows service itself.
+
+## 9. DATABASE AND DATA INTEGRITY
+
+Design a relational local database.
+
+Include appropriate records for:
+
+- Business.
+- Products.
+- Categories.
+- Units.
+- Batches.
+- Stock movements.
+- Customers.
+- Suppliers.
+- Sales invoices.
+- Invoice items.
+- Payments.
+- Payment allocations.
+- Returns.
+- Purchases.
+- Purchase items.
+- Purchase orders.
+- Supplier payments.
+- Expenses.
+- Stock audits.
+- Stock transfers.
+- Notifications.
+- Devices.
+- Settings.
+- License.
+- Audit history.
+
+Use unique identifiers.
+
+Use database transactions for financial operations.
+
+An invoice must not be saved without its related essential stock and payment effects.
+
+Prevent duplicate invoices and payments.
+
+Preserve financial history.
+
+Do not silently overwrite completed records.
+
+## 10. BUSINESS RULES
+
+Implement the rules in Document 5.
+
+Particularly important:
+
+- Expired batches are blocked from normal billing.
+- Negative stock warns but allows owner override.
+- Discounts follow owner-configured limits.
+- Loss-making sales follow owner permission.
+- FEFO is the default batch suggestion.
+- Payment allocation defaults to oldest outstanding invoice first.
+- Partial payments are supported.
+- Supplier partial payments are supported.
+- Purchase receiving can be partial.
+- Invoice cancellation requires a reason.
+- Original invoices remain preserved.
+- Stock returns depend on return condition.
+- Stock changes preserve history.
+- Cash expenses and personal withdrawals are separate.
+- Reports must clearly identify their costing method.
+
+Do not hardcode GST rates or assume that all products have the same tax treatment.
+
+Have GST rules reviewed against current Indian requirements before release.
+
+## 11. OFFLINE-FIRST REQUIREMENTS
+
+The Windows application must work without internet after initial registration and license activation.
+
+Do not require cloud services for daily operations.
+
+Android connects only over the shop's local network.
+
+Use secure local communication.
+
+The Windows computer remains the source of truth.
+
+Android displays cached information when disconnected and clearly shows its last refresh time.
+
+Do not represent cached data as live data.
+
+## 12. BACKUP AND RECOVERY
+
+Implement manual encrypted backups.
+
+The owner must be able to:
+
+- Select a backup location.
+- Set a backup password.
+- Create a backup.
+- View backup history.
+- Restore a backup.
+- Export business data.
+
+The system must verify backup integrity.
+
+Warn the owner before replacing current data.
+
+Provide a configurable backup reminder.
+
+Do not implement automatic restore.
+
+Do not claim that forgotten backup passwords can always be recovered. Design a secure, verified recovery process and clearly explain its limitations.
+
+## 13. LICENSE AND TRIAL
+
+Implement:
+
+- 15-day trial.
+- Initial online registration.
+- One-time license activation.
+- Offline operation indefinitely after activation.
+- One installation per purchased entitlement.
+- Secure replacement-computer transfer.
+- Annual maintenance subscription.
+- Software continues working after maintenance expiry.
+- Updates and official maintenance support stop after maintenance expiry.
+
+Do not implement periodic license verification.
+
+Preserve trial data when a license is purchased.
+
+After trial expiry, allow viewing and exporting records but block new transactions.
+
+## 14. UI/UX REQUIREMENTS
+
+Use the supplied dashboard and billing screenshots as design references.
+
+Visual direction:
+
+- Light theme.
+- Clean white background.
+- Green primary actions.
+- Fixed left sidebar.
+- Readable tables.
+- Clear cards.
+- Consistent typography.
+- Simple language.
+- Minimal clutter.
+
+Support English, Marathi and Hindi.
+
+Use Indian number formatting and INR.
+
+Date format: DD/MM/YYYY.
+
+Time format: 12-hour default.
+
+Design for normal shop computer screens and test smaller supported displays.
+
+## 15. ERROR HANDLING
+
+Every error should explain:
+
+1. What happened.
+2. Whether data was saved.
+3. What the owner should do next.
+
+Handle:
+
+- Database errors.
+- Printer errors.
+- Network disconnection.
+- Failed Android refresh.
+- Backup failure.
+- Restore failure.
+- Interrupted transactions.
+- Duplicate submissions.
+- Update failure.
+
+Never hide a failed financial operation behind a generic success message.
+
+## 16. TESTING REQUIREMENTS
+
+Write tests for business calculations and database operations.
+
+Test complete workflows, not just isolated buttons.
+
+At minimum test:
+
+- Setup.
+- Product creation.
+- Opening stock.
+- Batch creation.
+- Cash invoice.
+- Split payment.
+- Partial Udhaar.
+- Customer repayment.
+- Purchase receiving.
+- Supplier payment.
+- Sales return.
+- Purchase return.
+- Stock adjustment.
+- Stock audit.
+- Invoice cancellation.
+- GST test cases reviewed by a qualified professional.
+- Backup.
+- Restore.
+- Power interruption.
+- Android pairing.
+- Android disconnection and reconnection.
+- Multiple Android devices.
+- Device revocation.
+- License activation.
+- Offline operation.
+
+Do not mark a feature complete until its relevant tests pass.
+
+## 17. PILOT REQUIREMENT
+
+Prepare the product for a pilot with one or two agricultural shops.
+
+The pilot should validate:
+
+- Real daily billing.
+- Retail and wholesale workflows.
+- Stock and expiry tracking.
+- Udhaar collection.
+- Supplier purchases.
+- Reports.
+- Printing.
+- Backup and restore.
+- Android connection.
+- Ease of use in English, Marathi and Hindi.
+
+Collect feedback and fix critical problems before general launch.
+
+## 18. DEVELOPMENT WORKING RULES
+
+Follow these rules while working:
+
+1. Inspect the existing project before changing it.
+2. Do not delete working code without a clear reason.
+3. Keep the project organized.
+4. Use clear names for files, screens and functions.
+5. Explain important technical decisions in plain language.
+6. Do not create fake buttons that do nothing.
+7. Do not use placeholder data as if it were real business data.
+8. Do not claim a feature works unless it has been implemented and tested.
+9. Do not skip error handling.
+10. Do not skip backup and recovery testing.
+11. Keep a development progress document.
+12. Build and test in small stages.
+13. Ask before making a major product-scope change.
+14. Do not begin AI Sahayak development.
+15. Keep the owner informed of completed work and remaining work.
+
+## 19. DEFINITION OF DONE
+
+A feature is complete only when:
+
+- Its interface exists.
+- Its underlying logic works.
+- Its data is saved correctly.
+- Its validations work.
+- Its error cases are handled.
+- Its relevant tests pass.
+- It works offline where required.
+- It follows the documented user workflow.
+- It does not break existing functionality.
+
+A screen that looks complete but has nonfunctional buttons is not complete.
+
+A report that displays sample numbers instead of actual database calculations is not complete.
+
+A backup button that creates an unverified file is not complete.
+
+## 20. FIRST TASK
+
+Do not immediately generate the entire application.
+
+First:
+
+1. Inspect the existing project folder and repository, if one exists.
+2. Explain the current project structure in plain language.
+3. Compare the existing project with the AgriMunim requirements.
+4. Identify reusable code and missing components.
+5. Recommend the final technology stack.
+6. Identify major risks and unresolved decisions.
+7. Propose the first development milestone.
+8. Present the plan for approval before making major structural changes.
+
+If no project exists, propose the initial folder structure and development setup.
+
+## FINAL INSTRUCTION
+
+Build AgriMunim as a reliable real-world business application, not a visual demo.
+
+Prioritize data safety, correct financial calculations, simple daily operation, offline reliability and ease of use.
+
+Follow the ten product documents as the source of truth.
+
+Do not rush into coding. Build methodically, test every important workflow and explain progress in language a nontechnical business owner can understand.
+
+**End of Document 10 — Final Master Build Prompt.**

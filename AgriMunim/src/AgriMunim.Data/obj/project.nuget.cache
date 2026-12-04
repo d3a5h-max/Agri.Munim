@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "dgSpecHash": "3bty25E411M=",
+  "success": false,
+  "projectFilePath": "C:\\Users\\krish\\OneDrive\\Desktop\\AI\\AgriMunim\\src\\AgriMunim.Data\\AgriMunim.Data.csproj",
+  "expectedPackageFiles": [],
+  "logs": [
+    {
+      "code": "NU1301",
+      "level": "Error",
+      "message": "The local source 'C:\\Users\\krish\\OneDrive\\Desktop\\AI\\AgriMunim\\%AGRIMUNIM_FEED%' doesn't exist.",
+      "projectPath": "C:\\Users\\krish\\OneDrive\\Desktop\\AI\\AgriMunim\\src\\AgriMunim.Data\\AgriMunim.Data.csproj",
+      "filePath": "C:\\Users\\krish\\OneDrive\\Desktop\\AI\\AgriMunim\\src\\AgriMunim.Data\\AgriMunim.Data.csproj",
+      "targetGraphs": []
+    }
+  ]
+}

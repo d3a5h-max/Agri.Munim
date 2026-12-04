@@ -1,0 +1,1561 @@
+# Document 4: Screen-by-Screen UI and Navigation Specification
+
+**Product:** AgriMunim  
+**Platform:** Windows Desktop Application + Android Owner Companion  
+**Release:** Version 1.0  
+**Status:** Product design specification
+
+---
+
+## 1. Purpose
+
+This document defines the screen structure, navigation, layout, information and actions for the first release of AgriMunim.
+
+It is intended to guide UI/UX design and development so that every screen has a clear purpose and consistent behaviour.
+
+### Design principles
+
+1. Simple enough for agricultural shop owners with limited computer experience.
+2. Fast billing with keyboard-first operation.
+3. Clear information without unnecessary clutter.
+4. Consistent layout across modules.
+5. English, Marathi and Hindi supported equally.
+6. Light theme only for Version 1.
+7. Important actions should be easy to find.
+8. Routine actions should not require repeated confirmation.
+9. Destructive or financially important actions should require confirmation.
+10. The application must clearly communicate offline, connection and backup status.
+
+---
+
+## 2. Application navigation
+
+### 2.1 Windows desktop sidebar
+
+The main Windows application uses a fixed left sidebar.
+
+| Order | Navigation item | Purpose |
+|---|---|---|
+| 1 | Dashboard | Business overview and alerts |
+| 2 | Billing | Create, hold and manage invoices |
+| 3 | Udhaar | Outstanding balances and repayments |
+| 4 | Stock | Products, batches and inventory |
+| 5 | Purchases | Purchase invoices, orders and supplier returns |
+| 6 | Farmers / Customers | Customer profiles and transaction history |
+| 7 | Suppliers | Supplier profiles and payment history |
+| 8 | Expenses | Business expenses and cash withdrawals |
+| 9 | Reports | Sales, stock, purchase and financial reports |
+| 10 | Settings | Business, invoice, language, backup and device settings |
+| 11 | Contact Support | WhatsApp and phone support information |
+
+The sidebar remains visible while navigating between major modules.
+
+### 2.2 Global top bar
+
+The top bar should contain:
+
+- Current page title.
+- Global product/customer search where appropriate.
+- Language selector.
+- Current shop name.
+- Connection and local database status.
+- Help access.
+- Owner profile and lock/logout action.
+
+The top bar should not become crowded. Module-specific search fields should remain inside their respective screens.
+
+### 2.3 Navigation behaviour
+
+- Selecting a sidebar item opens its main screen.
+- Opening a customer, supplier, invoice or product should open its detailed view.
+- A visible Back action returns to the previous screen.
+- Important records should be accessible from dashboard alerts directly.
+- Forms should warn before leaving when unsaved changes would be lost.
+- The application should remember useful filters during navigation where practical.
+
+---
+
+## 3. Shared screen layout and visual language
+
+### 3.1 Overall appearance
+
+Follow the visual direction of the dashboard reference supplied by the owner:
+
+- Light background.
+- White content panels and cards.
+- Green as the primary action colour.
+- Dark, readable text.
+- Soft borders and restrained shadows.
+- Clear spacing between sections.
+- Consistent icons and button placement.
+
+Do not introduce a dark theme in Version 1.
+
+### 3.2 Buttons
+
+Use consistent button styles:
+
+- **Primary:** Save, Create Invoice, Receive Payment, Confirm.
+- **Secondary:** Cancel, Back, Preview, Export.
+- **Destructive:** Cancel Invoice, Delete Held Bill, Deactivate.
+- **Icon action:** View, Edit, Print, Download, Open.
+
+Buttons should have clear text labels. Do not rely on icons alone for important actions.
+
+### 3.3 Tables
+
+Tables should support:
+
+- Clear column headings.
+- Search and filters where useful.
+- Sorting where useful.
+- Readable currency and quantity formatting.
+- A visible empty state.
+- Pagination or controlled scrolling for large lists.
+- Direct opening of the selected record.
+
+### 3.4 Common status indicators
+
+Use consistent labels for:
+
+- Paid.
+- Partially Paid.
+- Unpaid.
+- Overdue.
+- Low Stock.
+- Near Expiry.
+- Expired.
+- Damaged.
+- Pending Delivery.
+- Cancelled.
+- Draft / Held.
+
+Colour must not be the only way to communicate status. Always include readable text.
+
+---
+
+# PART A — WINDOWS DESKTOP SCREENS
+
+## 4. First Launch and Setup Wizard
+
+**Purpose:** Collect the minimum business information needed to configure the application.
+
+### Screen 1: Welcome
+
+Display:
+
+- AgriMunim name and logo.
+- Short description.
+- Start Setup button.
+- Existing Business / Restore Backup option where applicable.
+- Language selection.
+
+### Screen 2: Shop Information
+
+Fields:
+
+- Shop name.
+- Owner name.
+- Mobile number.
+- Shop address.
+- Village / town.
+- State.
+
+Required fields should be clearly marked. Optional fields can be skipped and completed later.
+
+### Screen 3: Business Type
+
+Options:
+
+- Retail.
+- Retail + Wholesale.
+
+The selection configures the default selling mode.
+
+### Screen 4: GST Information
+
+Options:
+
+- GST Registered.
+- Composition Scheme.
+- Not GST Registered.
+
+If GST registered, collect GSTIN and required registration details.
+
+The application should validate the GSTIN format and flag details that need verification. It must not assume that format validation alone proves registration status.
+
+### Screen 5: Business Preferences
+
+Fields:
+
+- Financial year: April to March by default.
+- Default application language.
+- Invoice language preference.
+- Invoice paper size preference.
+- Invoice numbering preferences.
+
+### Screen 6: Setup Complete
+
+Display a summary of entered information and allow the owner to confirm.
+
+**Main action:** Finish Setup.
+
+After completion, open the Dashboard.
+
+---
+
+## 5. Dashboard
+
+**Purpose:** Give the owner a quick view of the shop's current business position.
+
+The dashboard should follow the uploaded dashboard reference, with the AI panel replaced by a Business Alerts & Action Centre.
+
+### 5.1 Top summary cards
+
+Display four primary cards:
+
+| Card | Information |
+|---|---|
+| Today's Sales | Total sales for today |
+| Cash Received | Cash collected today |
+| Udhaar Pending | Current outstanding customer credit |
+| Expiring Soon | Count of batches approaching expiry |
+
+Each card should be clickable and open the relevant detailed screen or filtered list.
+
+### 5.2 Sales chart
+
+Display a bar chart showing sales over time.
+
+Controls:
+
+- Daily.
+- Weekly.
+- Monthly.
+- Custom Date Range.
+
+For the weekly view, display Monday to Sunday with the sales amount above each bar.
+
+### 5.3 Overdue Customers table
+
+Columns:
+
+- Customer Name.
+- Outstanding Amount.
+- Overdue Days.
+- View action.
+
+Selecting a customer opens the customer profile or Udhaar details.
+
+### 5.4 Top-Selling Products table
+
+Columns:
+
+- Product Name.
+- Quantity Sold.
+- Sales Value.
+
+Allow the owner to open the product record.
+
+### 5.5 Business Alerts & Action Centre
+
+Default alert categories:
+
+1. Overdue customer Udhaar.
+2. Low-stock products.
+3. Near-expiry batches.
+
+Other supported alert categories can be enabled or disabled in Settings.
+
+Selecting an alert opens the corresponding record or filtered list directly.
+
+### 5.6 Dashboard states
+
+- No sales today: show zero values and a simple empty chart message.
+- No outstanding Udhaar: show a clear zero-balance state.
+- No active alerts: display a positive message that there are no pending alerts.
+- Database unavailable: show a clear error and do not display misleading figures.
+
+---
+
+## 6. Billing Module
+
+**Purpose:** Create invoices quickly with minimal mouse usage.
+
+This screen should follow the billing screenshot supplied by the owner.
+
+### 6.1 Main billing layout
+
+The screen should be divided into four areas:
+
+**A. Customer Information**
+
+Display:
+
+- Customer search.
+- Customer name.
+- Mobile number.
+- Village / address.
+- Customer's current outstanding Udhaar.
+- Add New Customer action.
+- Walk-in Customer option.
+
+If no customer is selected, use the general Walk-in Customer account.
+
+**B. Product Search and Selection**
+
+Provide two ways to find products:
+
+- Search by product name, brand, category or relevant product details.
+- Browse product categories and subcategories.
+
+Search results should display:
+
+- Product name.
+- Brand / manufacturer.
+- Available stock.
+- Selling price.
+- Batch and expiry information when applicable.
+
+Selecting a product adds it immediately to the bill with quantity 1.
+
+**C. Invoice Items Table**
+
+Recommended columns:
+
+| Column | Information |
+|---|---|
+| Product | Product name |
+| Batch | Selected batch |
+| Expiry | Batch expiry, where applicable |
+| Quantity | Editable quantity |
+| Unit | Sales unit |
+| Rate | Selling rate |
+| Discount | Item discount |
+| Tax | Applicable tax |
+| Amount | Final line amount |
+
+The owner should be able to edit batch, quantity, rate and permitted discount inline.
+
+The system should automatically suggest the earliest-expiring eligible batch (FEFO). The owner can manually select another eligible batch.
+
+**D. Bill Summary and Payment**
+
+Display:
+
+- Subtotal.
+- Product-level discounts.
+- Bill-level discount.
+- Tax summary.
+- Final invoice total.
+- Amount received.
+- Remaining Udhaar.
+
+The final amount should be visually prominent.
+
+### 6.2 Billing actions
+
+Primary actions:
+
+- Save Invoice.
+- Hold Bill.
+- Resume Held Bill.
+- Preview Invoice.
+- Cancel / Clear Bill.
+
+Important actions such as invoice cancellation require confirmation and a reason.
+
+### 6.3 Keyboard-first operation
+
+Billing must support keyboard navigation and shortcuts.
+
+The screen should display a small shortcut guide, including actions such as:
+
+- Focus product search.
+- Navigate search results.
+- Add selected product.
+- Move between bill fields.
+- Save invoice.
+- Hold bill.
+- Open payment section.
+
+Exact key combinations are a development decision and must be consistent across the application. Shortcuts must not conflict with normal text entry.
+
+### 6.4 Billing validation and warnings
+
+Show clear messages for:
+
+- Insufficient stock.
+- Negative stock risk.
+- Expired batch.
+- Discount above configured maximum.
+- Selling price below configured minimum.
+- Selling price below purchase cost.
+- Missing required customer or invoice information.
+- Invalid or incomplete payment details.
+
+For negative stock, warn and allow the owner to override.
+
+For price and discount restrictions, follow the owner's configured permissions and rules.
+
+### 6.5 Held bills
+
+Held bills should appear in a separate list with:
+
+- Date and time.
+- Customer, if selected.
+- Number of products.
+- Approximate total.
+- Resume action.
+- Remove action.
+
+Held bills remain until completed or manually removed by the owner.
+
+---
+
+## 7. Payment Screen / Payment Section
+
+**Purpose:** Record how the customer is paying for the invoice.
+
+The payment interface should show large, easy-to-understand payment options near the top.
+
+### Payment methods
+
+- Cash.
+- UPI.
+- Bank Transfer.
+- Udhaar.
+- Split Payment.
+
+### Information displayed
+
+- Invoice total.
+- Amount being paid now.
+- Payment method.
+- Remaining amount.
+- Amount added to Udhaar.
+
+For split payments, allow the owner to enter amounts against multiple methods.
+
+For UPI, the owner manually records the received amount. A transaction reference is not mandatory.
+
+The owner must always select a payment method.
+
+Partial-payment behaviour should follow the owner-configured settings.
+
+### After saving
+
+The application should:
+
+1. Save the invoice.
+2. Record the payment.
+3. Update stock.
+4. Update customer balance where applicable.
+5. Generate the invoice PDF.
+6. Automatically print when printing is configured.
+7. Offer sharing options.
+
+The application must protect against duplicate invoices and duplicate payment records if interrupted.
+
+---
+
+## 8. Invoice Preview and Invoice History
+
+### 8.1 Invoice preview
+
+Display:
+
+- Shop name, address and contact information.
+- GSTIN and tax details where applicable.
+- Invoice number and date.
+- Customer information.
+- Product details.
+- Quantity, unit, rate and discounts.
+- Tax breakup.
+- Total.
+- Payment information.
+- Outstanding amount, if applicable.
+
+Support:
+
+- A4.
+- 58 mm thermal paper.
+- 80 mm thermal paper.
+
+The preview should reflect the selected invoice language.
+
+### 8.2 Invoice history
+
+List columns:
+
+- Invoice Number.
+- Date.
+- Customer.
+- Total Amount.
+- Amount Paid.
+- Balance.
+- Status.
+
+Filters:
+
+- Date range.
+- Customer.
+- Payment status.
+- Retail / Wholesale.
+- Invoice type.
+
+Actions:
+
+- View.
+- Print.
+- Save PDF.
+- Share.
+- Record additional payment.
+- Correct through the permitted correction process.
+- Cancel with reason, where permitted.
+
+Completed invoices must never be silently overwritten.
+
+---
+
+## 9. Udhaar Module
+
+**Purpose:** Track customer outstanding balances and record repayments.
+
+### 9.1 Udhaar overview
+
+Display:
+
+- Total outstanding amount.
+- Amount overdue.
+- Amount collected today.
+- Customer count with outstanding balances.
+
+### 9.2 Customer Udhaar table
+
+Columns:
+
+- Customer Name.
+- Mobile Number.
+- Total Outstanding.
+- Last Payment Date.
+- Oldest Due Date, where available.
+- Status.
+- View action.
+
+Filters:
+
+- All.
+- Outstanding.
+- Overdue.
+- Recently Paid.
+
+### 9.3 Customer repayment screen
+
+Display:
+
+- Customer name and contact.
+- Total outstanding.
+- Invoice-wise outstanding amounts.
+- Previous payments.
+- Repayment history.
+
+Actions:
+
+- Record Payment.
+- View Statement.
+- Print Receipt.
+- Save PDF.
+- Share through WhatsApp, email or Bluetooth.
+
+Payment allocation should default to oldest outstanding invoices first. The owner can manually change allocation.
+
+### 9.4 Reminder action
+
+Provide a WhatsApp reminder action.
+
+The application should prepare the reminder message and open WhatsApp for the owner to review and send. Do not automatically send messages in Version 1.
+
+Overdue status should trigger a notification, not automatically block a sale.
+
+---
+
+## 10. Farmers / Customers Module
+
+**Purpose:** Maintain customer profiles and access their full business history.
+
+### 10.1 Customer list
+
+Display:
+
+- Customer Name.
+- Mobile Number.
+- Village.
+- Outstanding Udhaar.
+- Last Purchase Date.
+
+Provide:
+
+- Search.
+- Category filter.
+- Add Customer.
+- Import / Export where supported.
+
+Customer categories can include standard and owner-created categories.
+
+### 10.2 Add / Edit Customer
+
+Fields:
+
+- Customer Name.
+- Mobile Number.
+- Village.
+- Address.
+- Customer Category.
+- Notes, if required.
+
+Generate a unique customer ID automatically.
+
+Prevent duplicate customer records using mobile-number matching where a number is supplied. Provide a way for the owner to review a possible duplicate before creating another record.
+
+### 10.3 Customer profile
+
+The profile should contain:
+
+**Customer Overview**
+
+- Customer ID.
+- Name.
+- Mobile.
+- Village / address.
+- Current outstanding balance.
+
+**Purchase History**
+
+- Invoice number.
+- Date.
+- Products purchased.
+- Quantity.
+- Total amount.
+- Payment status.
+
+**Udhaar and Repayment History**
+
+- Previous balance.
+- Credit invoices.
+- Payments.
+- Returns and credit adjustments.
+- Current balance.
+
+**Actions**
+
+- Create Bill.
+- Record Payment.
+- View Statement.
+- Print Statement.
+- Save PDF.
+- Share Statement.
+- Edit Customer.
+
+No customer credit-limit blocking is included in Version 1.
+
+---
+
+## 11. Stock Module
+
+**Purpose:** Manage products, batches and inventory.
+
+### 11.1 Stock overview
+
+Display:
+
+- Total active products.
+- Total stock quantity.
+- Low-stock products.
+- Near-expiry batches.
+- Expired stock.
+- Damaged stock.
+
+### 11.2 Product list
+
+Columns:
+
+- Product Name.
+- Brand.
+- Category.
+- Available Quantity.
+- Unit.
+- Selling Price.
+- Stock Status.
+
+Actions:
+
+- Add Product.
+- View Product.
+- Edit Product.
+- Deactivate Product.
+- Import Products.
+- Export Products.
+
+### 11.3 Add Product
+
+Provide two entry options:
+
+1. Select from shared product catalogue.
+2. Add manually.
+
+Fields should change according to product category.
+
+Common information:
+
+- Product Name.
+- Brand / Manufacturer.
+- Category.
+- Subcategory.
+- Applicable HSN / tax classification.
+- Unit.
+- Purchase Price.
+- Selling Price.
+- Minimum Stock Level.
+
+Category-specific details can include fertilizer grade, pesticide active ingredient and formulation, seed variety and germination information, or equipment specifications.
+
+Shop-specific purchase prices, stock and batches remain private.
+
+### 11.4 Product details
+
+Display:
+
+- Product identity and category.
+- Current stock.
+- Selling price.
+- Purchase price history.
+- Batch list.
+- Stock movement history.
+- Sales history.
+- Minimum stock level.
+
+Actions:
+
+- Edit Product.
+- Add Stock.
+- Adjust Stock.
+- View Batches.
+- View Movement History.
+- Deactivate.
+
+### 11.5 Batch management
+
+Display each batch separately:
+
+- Batch Number.
+- Purchase Date.
+- Manufacturing Date, where applicable.
+- Expiry Date, where applicable.
+- Quantity Available.
+- Purchase Price.
+- Batch Status.
+
+Support:
+
+- Active.
+- Near Expiry.
+- Expired.
+- Damaged.
+- Recalled, where applicable.
+
+Expired batches must be blocked from normal billing.
+
+### 11.6 Stock adjustment
+
+Allow direct quantity adjustment.
+
+The system should automatically record:
+
+- Product.
+- Previous quantity.
+- New quantity.
+- Difference.
+- Date and time.
+
+Do not require a reason for every simple quantity edit unless a later business rule requires it.
+
+### 11.7 Stock audit
+
+Allow the owner to:
+
+1. Select all products or a category.
+2. Enter physical quantities.
+3. Compare physical and system stock.
+4. Review shortage and excess.
+5. Approve the stock audit.
+6. Save the audit record.
+
+### 11.8 Stock reports
+
+Provide:
+
+- Current Stock.
+- Low Stock.
+- Near Expiry.
+- Expired Stock.
+- Stock Movement.
+- Stock Valuation.
+- Damaged Stock.
+- Batch-wise Stock.
+
+---
+
+## 12. Purchases Module
+
+**Purpose:** Record supplier purchases and update stock.
+
+### 12.1 Purchase overview
+
+Display:
+
+- Total purchases for selected period.
+- Pending purchase orders.
+- Supplier outstanding amount.
+- Upcoming supplier payments.
+
+### 12.2 Purchase list
+
+Columns:
+
+- Purchase Number.
+- Supplier.
+- Supplier Invoice Number.
+- Purchase Date.
+- Total Amount.
+- Paid Amount.
+- Balance.
+- Status.
+
+### 12.3 Create Purchase
+
+Support:
+
+- Direct purchase entry.
+- Purchase-order-based receiving.
+
+Fields:
+
+- Supplier.
+- Supplier Invoice Number.
+- Invoice Date.
+- Product.
+- Batch Number.
+- Quantity Ordered.
+- Quantity Received.
+- Purchase Rate.
+- Tax.
+- Total.
+
+Allow actual received quantity to be entered separately from ordered quantity. The remaining quantity stays pending.
+
+### 12.4 Purchase detail
+
+Display:
+
+- Supplier invoice details.
+- Products and batches.
+- Ordered and received quantities.
+- Purchase price history.
+- Supplier payment history.
+- Remaining supplier balance.
+
+Actions:
+
+- Record Payment.
+- Receive Remaining Quantity.
+- Print / Export.
+- Return Items.
+
+### 12.5 Supplier purchase return
+
+Capture:
+
+- Supplier.
+- Original purchase.
+- Product.
+- Batch.
+- Quantity returned.
+- Return reason.
+- Supplier credit or payment adjustment.
+
+---
+
+## 13. Suppliers Module
+
+### 13.1 Supplier list
+
+Columns:
+
+- Supplier Name.
+- Mobile Number.
+- Total Purchases.
+- Outstanding Amount.
+- Last Payment Date.
+
+### 13.2 Supplier profile
+
+Display:
+
+- Supplier details.
+- Purchase history.
+- Pending purchase orders.
+- Payment history.
+- Outstanding balance.
+- Supplier returns.
+- Statement.
+
+Actions:
+
+- Add Purchase.
+- Record Payment.
+- View Statement.
+- Print / Export.
+- Edit Supplier.
+
+### 13.3 Supplier payment
+
+Allow:
+
+- Full payment.
+- Partial payment.
+- Payment date.
+- Payment method.
+- Optional description or reference.
+- Allocation against outstanding purchases.
+
+Display due dates and payment reminders for upcoming or overdue amounts.
+
+---
+
+## 14. Expenses Module
+
+**Purpose:** Record business expenses and personal cash withdrawals separately.
+
+### 14.1 Expense overview
+
+Display:
+
+- Today's Expenses.
+- Monthly Expenses.
+- Expense Category Summary.
+
+### 14.2 Add Expense
+
+Fields:
+
+- Amount.
+- Category.
+- Date.
+- Payment Method.
+- Description (optional).
+
+Categories should include standard categories and owner-created categories.
+
+Provide a separate option for Personal Cash Withdrawal.
+
+### 14.3 Expense history
+
+Columns:
+
+- Date.
+- Category.
+- Description.
+- Amount.
+- Payment Method.
+
+Filters:
+
+- Date range.
+- Category.
+- Payment method.
+
+Actions:
+
+- Add Expense.
+- View.
+- Export.
+
+Cash sales and cash expenses should update the calculated cash position automatically.
+
+---
+
+## 15. Reports Module
+
+**Purpose:** Help the owner understand sales, stock, purchases and business performance.
+
+### 15.1 Report landing page
+
+Show report categories:
+
+- Sales Reports.
+- Product Reports.
+- Customer Reports.
+- Udhaar Reports.
+- Purchase Reports.
+- Supplier Reports.
+- Expense Reports.
+- Stock Reports.
+- Profit Reports.
+
+### 15.2 Common report filters
+
+Where relevant, support:
+
+- Today.
+- Yesterday.
+- This Week.
+- This Month.
+- Custom Date Range.
+- Product.
+- Category.
+- Customer.
+- Supplier.
+- Retail / Wholesale.
+- Payment Method.
+
+### 15.3 Report actions
+
+- View.
+- Print.
+- Export PDF.
+- Export Excel.
+- Export CSV.
+
+Reports should show the selected date range and filters clearly.
+
+Profit reports must identify the costing method used. The default stock valuation preference currently selected is latest purchase price; final costing rules must be confirmed in the Business Rules document.
+
+---
+
+## 16. Settings Module
+
+Organize settings into clear sections rather than one long page.
+
+### 16.1 Business Profile
+
+- Shop Name.
+- Owner Details.
+- Address.
+- Contact Information.
+- Business Type.
+- GST Status.
+- GSTIN.
+- State.
+
+### 16.2 Invoice Settings
+
+- Invoice Prefix.
+- Numbering Sequence.
+- Invoice Type.
+- Logo and shop details.
+- Default paper size.
+- Customer information visibility.
+- GST and payment details.
+- Invoice language defaults.
+
+### 16.3 Language and Regional Settings
+
+- English.
+- Marathi.
+- Hindi.
+- Currency: INR.
+- Indian number formatting.
+- Date format: DD/MM/YYYY.
+- Time format: 12-hour default.
+- Financial year: April to March.
+
+### 16.4 Stock Settings
+
+- Low-stock thresholds.
+- Expiry alert periods.
+- FEFO default selection.
+- Negative stock warning and override.
+- Product-specific units and conversion settings.
+
+### 16.5 Billing Settings
+
+- Maximum discount.
+- Minimum selling price.
+- Permission for loss-making sales.
+- Partial-payment behaviour.
+- Default payment options.
+- Retail / Wholesale default.
+
+### 16.6 Notification Settings
+
+Allow the owner to enable or disable individual notification categories, including:
+
+- Udhaar due / overdue.
+- Large credit sales.
+- Low stock.
+- Near expiry.
+- Purchase orders awaiting delivery.
+- Supplier payment due.
+- Unusual stock adjustments.
+- Invoice cancellations and returns.
+- Backup reminders.
+
+### 16.7 Backup and Restore
+
+Provide:
+
+- Create Backup.
+- Select Backup Location.
+- Backup History.
+- Restore from Backup.
+- Export Business Data.
+- Backup Reminder Settings.
+
+Backups must be encrypted and protected by an owner-created password.
+
+### 16.8 Connected Devices
+
+Display:
+
+- Paired Android device name.
+- Last connection.
+- Connection status.
+- Revoke Access action.
+
+### 16.9 License and Updates
+
+Display:
+
+- Trial / License Status.
+- Trial Expiry Date, if applicable.
+- License Information.
+- Maintenance Status.
+- Check for Updates.
+- Update Details.
+- Install Update action.
+
+Updates should never be installed silently.
+
+---
+
+## 17. Backup and Restore Screens
+
+### 17.1 Create Backup
+
+Display:
+
+- Backup destination.
+- Backup password setup or confirmation.
+- Data included.
+- Create Backup button.
+- Progress indicator.
+- Success or failure message.
+
+Recommend an external USB drive or another location outside the computer.
+
+### 17.2 Restore Backup
+
+Steps:
+
+1. Select backup file.
+2. Enter backup password.
+3. Verify backup.
+4. Display backup date and business details.
+5. Confirm restore.
+6. Restore data.
+7. Verify database.
+8. Show completion result.
+
+The application must warn the owner that restoring replaces the current data with the selected backup state.
+
+### 17.3 Export Business Data
+
+Allow individual exports and complete business-data export.
+
+The complete export should include customers and Udhaar, products and inventory, sales and payment history, suppliers and purchases, expenses, stock movements and adjustments, reports and relevant business settings.
+
+---
+
+## 18. Stock Transfer Screens
+
+Stock transfers are intended for the owner's separate shop locations.
+
+### 18.1 Create Transfer
+
+Fields:
+
+- Destination Shop / Location.
+- Products.
+- Batches.
+- Quantities.
+- Dispatch Date.
+- Notes.
+
+### 18.2 Transfer Status
+
+Display:
+
+- Draft.
+- Dispatched.
+- Received.
+- Partially Received.
+- Shortage Reported.
+
+### 18.3 Receive Transfer
+
+Allow the receiving location to record:
+
+- Actual quantity received.
+- Missing quantity.
+- Damaged quantity.
+- Shortage notes.
+
+Stock should only be updated according to the confirmed dispatch and receipt process. Each location retains its own independent database.
+
+---
+
+## 19. Help and Contact Support
+
+### Help screen
+
+Provide written guidance for:
+
+- Getting started.
+- Creating invoices.
+- Recording repayments.
+- Managing batches.
+- Recording purchases.
+- Creating backups.
+- Restoring data.
+- Connecting Android.
+
+Optional guided walkthroughs should be available and skippable.
+
+### Contact Support screen
+
+Display:
+
+- WhatsApp Support action.
+- Phone Support action.
+- Basic support information.
+- License and application version details.
+
+Do not promise email support in Version 1.
+
+---
+
+# PART B — ANDROID OWNER COMPANION
+
+## 20. Android Application Structure
+
+The Android app is for the business owner only.
+
+It is a read-only companion. It must not create or modify business transactions.
+
+### Main navigation
+
+Recommended bottom navigation:
+
+1. Home.
+2. Stock.
+3. Udhaar.
+4. Suppliers.
+5. More.
+
+The More section can contain Reports, Notifications, Connected Shop Information and Settings.
+
+### 20.1 Pairing Screen
+
+Display:
+
+- Scan QR Code.
+- Connection instructions.
+- Connection status.
+
+Pairing process:
+
+1. Owner opens device pairing on Windows.
+2. Windows displays a QR code.
+3. Owner scans it using Android.
+4. Windows owner confirms the pairing.
+5. Owner sets up PIN or biometric unlock.
+
+### 20.2 Android Home Dashboard
+
+Display:
+
+- Today's Sales.
+- Cash Received.
+- Total Udhaar Pending.
+- Expiring Soon.
+- Low Stock Alerts.
+- Overdue Udhaar Alerts.
+- Recent Business Notifications.
+
+The Android dashboard is read-only.
+
+### 20.3 Android Stock Screen
+
+Display:
+
+- Product Name.
+- Category.
+- Available Quantity.
+- Unit.
+- Selling Price.
+- Batch and Expiry Information.
+
+Allow searching and filtering.
+
+Do not provide stock-edit or stock-adjustment actions.
+
+### 20.4 Android Udhaar Screen
+
+Display:
+
+- Customer Name.
+- Outstanding Amount.
+- Overdue Status.
+- Last Payment Date.
+
+Opening a customer shows purchase and repayment history.
+
+Do not provide payment recording or invoice creation.
+
+### 20.5 Android Supplier Screen
+
+Display:
+
+- Supplier Name.
+- Outstanding Amount.
+- Purchase History.
+- Payment History.
+- Upcoming / Overdue Supplier Payments.
+
+Do not provide supplier-payment editing.
+
+### 20.6 Android Reports Screen
+
+Allow the owner to view supported reports and date filters.
+
+Reports should clearly display when the information was last refreshed.
+
+### 20.7 Android Notification Centre
+
+Display notifications for enabled categories, such as:
+
+- Udhaar due / overdue.
+- Large credit sales.
+- Low stock.
+- Near expiry.
+- Pending purchase delivery.
+- Supplier payment due.
+- Unusual stock adjustments.
+- Invoice cancellations and returns.
+- Backup reminders.
+
+Support configurable notification categories and sound/vibration preferences.
+
+### 20.8 Android Connection Status
+
+Always show:
+
+- Connected / Disconnected.
+- Last successful refresh time.
+- Offline indicator when disconnected.
+- Manual Refresh action.
+
+When connected over the shop's local Wi-Fi, refresh automatically every five minutes.
+
+If disconnected, show cached information with its last-updated time. Do not present cached figures as live data.
+
+Notifications detected by Windows while the phone is disconnected should appear in the app after reconnection.
+
+### 20.9 Android Device Settings
+
+Display:
+
+- Paired shop information.
+- Device identity.
+- Connection information.
+- PIN / biometric settings.
+- Access status.
+
+The Windows owner must be able to see connected devices and revoke access.
+
+### 20.10 Android Restrictions
+
+The Android app must not allow:
+
+- Creating invoices.
+- Editing invoices.
+- Recording customer payments.
+- Editing customers.
+- Changing stock.
+- Creating purchases.
+- Recording supplier payments.
+- Editing expenses.
+- Changing business settings.
+- Restoring or changing the Windows database.
+
+No remote access from outside the shop's local network and no cloud synchronization in Version 1.
+
+---
+
+# PART C — COMMON STATES AND ERROR HANDLING
+
+## 21. Empty States
+
+Every list and report should have a useful empty state.
+
+Examples:
+
+- No customers found.
+- No products added yet.
+- No outstanding Udhaar.
+- No purchases recorded.
+- No notifications.
+- No matching report results.
+
+Where appropriate, provide a clear next action, such as Add Product or Create Invoice.
+
+## 22. Loading States
+
+For operations that take time:
+
+- Show a loading indicator.
+- Explain what is happening.
+- Prevent accidental duplicate submissions.
+- Keep the user informed of progress where possible.
+
+Examples include backup, restore, large imports and report generation.
+
+## 23. Error States
+
+Errors should use plain language.
+
+Each error should explain:
+
+1. What happened.
+2. Whether the data was saved.
+3. What the owner can do next.
+
+Avoid displaying technical error codes as the only message.
+
+## 24. Offline States
+
+Windows desktop:
+
+- Core business operations continue offline.
+- Local database status should be visible.
+- Internet-dependent actions such as trial registration or update checks should clearly indicate when internet is required.
+
+Android:
+
+- Display the last cached data.
+- Show disconnected status.
+- Show last refresh time.
+- Disable refresh-dependent actions until local connection returns.
+
+## 25. Confirmation and Undo Behaviour
+
+Ask for confirmation for important actions, including:
+
+- Invoice cancellation.
+- Deactivation or deletion of important records.
+- Stock audit approval.
+- Backup restore.
+- Revoking a paired device.
+- Other actions that could materially affect business records.
+
+Routine actions should use brief success notifications rather than repeated confirmation dialogs.
+
+Completed invoices and financial transactions must retain their history. Corrections should follow controlled processes rather than silently overwriting records.
+
+---
+
+# PART D — LANGUAGE AND USABILITY
+
+## 26. Language Support
+
+The complete application should support:
+
+- English.
+- Marathi.
+- Hindi.
+
+All three languages are equally important for Version 1.
+
+The owner should be able to change the application language from Settings.
+
+Invoice language should be selectable independently from the application language.
+
+All major navigation labels, buttons, notifications, help content and validation messages should be translated.
+
+## 27. Number, Currency and Date Formatting
+
+Use:
+
+- Currency: Indian Rupee (₹).
+- Indian number grouping: 1,00,000.
+- Date format: DD/MM/YYYY.
+- Time format: 12-hour by default.
+- Financial year: April to March.
+
+## 28. Keyboard and Ease of Use
+
+- Billing should be keyboard-first.
+- Common actions should have visible shortcuts.
+- Important buttons should be consistently positioned.
+- Forms should use clear labels.
+- Error messages should identify the exact field or action.
+- Avoid unnecessary multi-step forms.
+- Use simple wording suitable for nontechnical shop owners.
+
+---
+
+# PART E — EXPLICITLY OUT OF SCOPE FOR VERSION 1
+
+The following screens and capabilities must not be designed as active Version 1 features:
+
+1. AI Sahayak or AI crop-advice screens.
+2. Employee accounts and employee login.
+3. Employee permissions or employee-wise reports.
+4. Cloud dashboard or remote access.
+5. Cloud synchronization between locations.
+6. Android transaction creation or editing.
+7. Android stock or payment modification.
+8. Dark theme.
+9. Automatic WhatsApp message sending.
+10. Android printing.
+
+AI Sahayak is reserved for a later phase after the product has been tested with real shops and its demand and operating costs have been evaluated.
+
+---
+
+# 29. Items Requiring Confirmation Before Final UI Sign-Off
+
+The following details should be finalized in later business-rule and technical documents:
+
+1. Exact billing keyboard shortcuts.
+2. Exact invoice fields required for each GST and non-GST invoice type.
+3. Final purchase-cost and profit calculation method.
+4. Whether optional customer and supplier notes need to appear in the first release.
+5. Exact Android screen refresh behaviour when the Windows computer is busy or temporarily unavailable.
+6. Final visual dimensions and responsive behaviour for different Windows screen sizes.
+7. Exact printer configuration and invoice layout behaviour for supported A4 and thermal printers.
+
+These are not reasons to delay the overall screen structure. They are implementation details that must be confirmed before final development and testing.
+
+---
+
+## 30. Final UI Direction
+
+AgriMunim Version 1 should feel like a simple, reliable shop-management tool rather than a complicated enterprise application.
+
+The Windows desktop application is the main place where the owner performs business operations. The Android companion gives the owner convenient read-only visibility into the shop.
+
+The dashboard and billing screens should receive the highest design priority because they will be used frequently. Other modules should follow the same visual language and navigation patterns.
+
+**End of Document 4.**

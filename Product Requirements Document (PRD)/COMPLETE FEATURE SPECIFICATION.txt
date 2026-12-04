@@ -1,0 +1,1170 @@
+# DOCUMENT 02 — COMPLETE FEATURE SPECIFICATION
+## Agricultural Retail Management Software
+
+**Version:** 1.0 Draft  
+**Product:** Agricultural Retail Management Software  
+**Primary Platform:** Windows Desktop  
+**Companion Platform:** Android  
+**Market:** India  
+**Status:** Product Discovery Completed
+
+---
+
+# 1. PRODUCT STRUCTURE
+
+The software consists of two applications:
+
+### 1.1 Windows Desktop Application
+
+The primary application responsible for all business operations.
+
+Modules:
+
+1. Dashboard
+2. Billing
+3. Udhaar Management
+4. Inventory and Stock
+5. Purchases
+6. Customers / Farmers
+7. Suppliers
+8. Expenses
+9. Reports
+10. Settings
+11. Backup and Recovery
+12. Contact Support
+
+### 1.2 Android Owner Companion
+
+A read-only companion application for monitoring the business.
+
+Modules:
+
+1. Business Dashboard
+2. Sales Overview
+3. Inventory Overview
+4. Customer and Udhaar Information
+5. Supplier Outstanding
+6. Expense Overview
+7. Reports
+8. Notifications
+9. Connected Device Management
+
+Android users cannot create or modify business transactions.
+
+---
+
+# 2. DASHBOARD MODULE
+
+## 2.1 Purpose
+
+Give the owner a quick overview of the shop's current business position.
+
+## 2.2 Dashboard Summary Cards
+
+Four primary cards must be displayed.
+
+| Card | Information |
+|---|---|
+| Today's Sales | Total sales generated today |
+| Cash Received | Cash payments received today |
+| Udhaar Pending | Total outstanding customer credit |
+| Expiring Soon | Products approaching expiry |
+
+## 2.3 Weekly Sales Chart
+
+The dashboard must display a sales chart.
+
+Required functionality:
+- Daily sales from Monday to Sunday.
+- Sales amount displayed above each bar.
+- Daily, weekly and monthly views.
+- Custom date range.
+- Indian Rupee formatting.
+
+## 2.4 Business Alerts and Action Centre
+
+Replace the AI suggestions panel with a Business Alerts and Action Centre.
+
+Default alerts:
+
+1. Overdue Customer Udhaar.
+2. Low-Stock Products.
+3. Products Nearing Expiry.
+
+The owner can enable or disable additional alert categories.
+
+Additional alert categories include:
+- Supplier payment due.
+- Purchase orders awaiting delivery.
+- Unusual stock adjustments.
+- Invoice cancellations and returns.
+- Backup reminders.
+
+Where possible, selecting an alert must open the related record directly.
+
+## 2.5 Dashboard Tables
+
+**Overdue Customers**
+
+Display:
+- Customer name.
+- Outstanding amount.
+- Number of overdue days.
+
+**Top-Selling Products**
+
+Display:
+- Product name.
+- Quantity sold.
+- Sales value.
+
+## 2.6 Dashboard Design
+
+- Permanent left sidebar.
+- Light green highlights.
+- White background.
+- Dark readable text.
+- Fixed layout.
+- No drag-and-drop dashboard customization.
+- Top search and language selector.
+- Simple cards, tables and charts.
+
+---
+
+# 3. BILLING MODULE
+
+## 3.1 Purpose
+
+Enable fast billing for agricultural retail and wholesale shops.
+
+## 3.2 Product Selection
+
+Two methods must be available:
+
+**Method A: Search**
+
+Search by:
+- Product name.
+- Brand/manufacturer.
+- Category.
+- Subcategory.
+- Composition or active ingredient.
+
+**Method B: Category Browsing**
+
+Allow the cashier to browse standard and custom product categories.
+
+Search results must display:
+- Product name.
+- Brand.
+- Available stock.
+- Selling price.
+- Batch information.
+- Expiry information, where applicable.
+
+## 3.3 Adding Products
+
+When a product is selected:
+- Add it immediately to the bill.
+- Default quantity is 1.
+- Allow editing directly inside the bill.
+- Allow batch changes.
+- Allow discount editing.
+
+## 3.4 Batch Selection
+
+When multiple batches exist:
+- Automatically suggest the earliest-expiring eligible batch.
+- Allow manual batch selection.
+- Display batch number and expiry date.
+- Prevent expired batches from normal billing.
+- Preserve the selected batch in the invoice.
+
+The batch selection logic must follow FEFO (First Expiry, First Out).
+
+## 3.5 Quantity and Unit Management
+
+Support:
+- Kilograms.
+- Grams.
+- Litres.
+- Millilitres.
+- Pieces.
+- Bags.
+- Bottles.
+- Boxes.
+- Packets.
+- Other product-specific units.
+
+Requirements:
+- Product-specific unit configuration.
+- Purchase and sales units can differ.
+- Packaging conversion.
+- Loose quantity sales where permitted.
+- Automatic stock conversion.
+- Product-specific minimum sale quantity.
+
+## 3.6 Pricing
+
+Support:
+- Retail price.
+- Wholesale price.
+- Customer-specific pricing.
+- Quantity-based discounts.
+- Promotional prices.
+- Product-wise discounts.
+- Bill-level discounts.
+
+The owner can configure:
+- Minimum selling prices.
+- Maximum discount limits.
+- Retail and wholesale prices.
+- Promotional price validity.
+
+Prices below the configured minimum must be blocked unless the owner explicitly permits a loss-making sale.
+
+## 3.7 Discount Management
+
+Support:
+- Percentage discount.
+- Fixed rupee discount.
+- Individual product discount.
+- Entire bill discount.
+
+Validation:
+- Respect owner-defined discount limits.
+- Block discounts exceeding configured limits.
+- Preserve discounts in invoice records.
+
+## 3.8 Customer Selection
+
+Support:
+- Existing customer selection.
+- Customer search.
+- New customer creation.
+- Walk-in Customer account.
+
+Customer details displayed during billing:
+- Name.
+- Mobile number.
+- Village.
+- Outstanding Udhaar balance.
+
+## 3.9 GST Calculation
+
+Support:
+- GST-registered businesses.
+- Non-GST businesses.
+- Eligible composition-dealer bills of supply.
+- Applicable non-GST invoices.
+- CGST and SGST.
+- IGST.
+- Product HSN information.
+- Product-specific tax rates.
+- GST summaries and sales registers.
+
+GST calculations must use the configured product tax classification and applicable transaction details.
+
+## 3.10 Payment Screen
+
+The payment screen must have large payment options at the top and payment details below.
+
+Supported methods:
+- Cash.
+- UPI.
+- Bank transfer.
+- Udhaar.
+- Split payments.
+
+Payment details:
+- Total invoice amount.
+- Payment amount received.
+- Payment method.
+- Remaining balance.
+- UPI transaction/reference ID, where supplied.
+- Amount transferred to Udhaar.
+
+UPI payments are manually recorded in Version 1.0.
+
+Partial payment behaviour must be configurable by the owner.
+
+## 3.11 Invoice Generation
+
+Every completed invoice must:
+- Receive an automatically generated invoice number.
+- Be saved in the database.
+- Be saved as a PDF in the associated customer profile.
+- Be available for printing.
+- Be available for reprinting.
+- Preserve product, batch, tax and payment details.
+
+Support:
+- A4 printing.
+- 58mm thermal printing.
+- 80mm thermal printing.
+
+Invoice customization:
+- Shop logo.
+- Shop name and address.
+- Contact details.
+- GSTIN, where applicable.
+- Customer information.
+- Payment details.
+- Outstanding amount.
+- Invoice language.
+
+## 3.12 Invoice Sharing
+
+Allow:
+- WhatsApp sharing.
+- Email sharing.
+- PDF export.
+- Bluetooth sharing.
+
+The owner can choose English, Marathi or Hindi for each invoice independently of the application language.
+
+WhatsApp sharing must use click-to-chat. No automated WhatsApp messaging service is included.
+
+## 3.13 Held Bills
+
+Support:
+- Hold an unfinished bill.
+- View held bills.
+- Resume a held bill.
+- Remove old held bills manually.
+
+Held bills must not be counted as completed sales.
+
+## 3.14 Invoice Corrections and Cancellation
+
+Completed invoices must not be silently overwritten.
+
+Support:
+- Limited corrections through a controlled process.
+- Cancellation with a reason.
+- Confirmation before cancellation.
+- Stock adjustment.
+- Customer balance adjustment.
+- Preservation of the original invoice.
+- Full transaction history.
+
+Cancelled invoice numbers must never be reused.
+
+## 3.15 Sales Returns
+
+Support:
+- Full return.
+- Partial return.
+- Original invoice reference.
+- Return reason.
+- Batch-wise identification.
+- Product condition.
+- Refund or Udhaar adjustment.
+- Stock restoration only when appropriate.
+
+Damaged, expired or unsaleable products must not automatically return to saleable stock.
+
+---
+
+# 4. UDHAAR MANAGEMENT MODULE
+
+## 4.1 Purpose
+
+Track farmer credit and repayments accurately.
+
+## 4.2 Customer Outstanding Dashboard
+
+Display:
+- Customer name.
+- Total outstanding amount.
+- Previous balance.
+- Recent purchases.
+- Latest payment.
+- Overdue status.
+
+## 4.3 Credit Transactions
+
+Support:
+- New Udhaar from sales.
+- Partial payments.
+- Full payments.
+- Payments against individual invoices.
+- Payments against total outstanding.
+- Multiple outstanding invoices.
+- Custom due dates.
+- Interest-free credit by default.
+
+Customer credit limits are excluded from Version 1.0.
+
+## 4.4 Payment Allocation
+
+Default allocation:
+- FIFO — oldest outstanding invoice first.
+
+Also support:
+- Manual allocation.
+- Split payment across invoices.
+- Balance recalculation.
+- Payment allocation history.
+
+## 4.5 Customer Statements
+
+A statement must contain:
+- Previous balance.
+- Sales invoices.
+- Payments received.
+- Returns and credit adjustments.
+- Current outstanding amount.
+
+Allow:
+- Print.
+- PDF.
+- WhatsApp.
+- Email.
+- Bluetooth sharing.
+
+## 4.6 WhatsApp Reminders
+
+Provide suggested reminder messages.
+
+The owner must review and manually initiate the WhatsApp message.
+
+Support:
+- Due payment reminders.
+- Overdue reminders.
+- Payment confirmation messages.
+
+Automated messaging and SMS are excluded.
+
+---
+
+# 5. CUSTOMER / FARMER MANAGEMENT
+
+## 5.1 Customer Registration
+
+Required fields:
+- Customer name.
+- Village/address.
+- Automatically generated customer ID.
+
+Mobile number should be collected for communication where available.
+
+## 5.2 Customer Profile
+
+Each customer profile must contain:
+
+**Basic Information**
+- Customer ID.
+- Name.
+- Mobile number.
+- Village/address.
+- Customer category.
+
+**Purchase History**
+- All sales invoices.
+- Product-wise purchases.
+- Purchase dates.
+- Quantities.
+- Batch details where applicable.
+
+**Payment History**
+- Payments received.
+- Partial payments.
+- Payment dates.
+- Payment methods.
+- Outstanding balance.
+
+**Returns**
+- Returned products.
+- Return dates.
+- Reasons.
+- Refund or account adjustments.
+
+## 5.3 Customer Categories
+
+Provide standard categories and allow the owner to create custom categories.
+
+## 5.4 Duplicate Prevention
+
+The software must check for existing customer records before creating a duplicate.
+
+If a possible duplicate is found, offer the existing profile rather than creating another record.
+
+---
+
+# 6. INVENTORY AND STOCK MANAGEMENT
+
+## 6.1 Product Catalogue
+
+Support:
+- Shared agricultural product catalogue.
+- Manual product creation.
+- Standard categories.
+- Custom categories.
+- Product-specific attributes.
+- Bulk Excel import.
+
+A retailer can select a shared catalogue product and enter private shop-specific pricing and inventory details.
+
+Missing products can be added manually and optionally submitted for shared catalogue review.
+
+## 6.2 Product Attributes
+
+Examples:
+
+**Fertilizers**
+- Nutrient composition.
+- Grade.
+- Manufacturer.
+
+**Pesticides**
+- Active ingredient.
+- Formulation.
+- Concentration.
+- Manufacturer.
+
+**Seeds**
+- Crop variety.
+- Seed class.
+- Germination details.
+- Lot information.
+
+**Equipment**
+- Specifications.
+- Warranty.
+
+**Animal Feed**
+- Composition.
+- Product specifications.
+
+## 6.3 Batch Management
+
+Each batch can maintain:
+- Batch number.
+- Purchase price.
+- Available quantity.
+- Manufacturing date.
+- Expiry date.
+- Supplier reference.
+
+Multiple batches of the same product must remain separate.
+
+## 6.4 Stock Alerts
+
+Support:
+- Product-specific minimum stock levels.
+- Low-stock dashboard alerts.
+- Reorder suggestions.
+- Recent-sales-based suggestions.
+- Seasonal stock thresholds.
+- Product-specific alert disablement.
+
+The software must suggest purchases but must not automatically place orders.
+
+## 6.5 Expiry Management
+
+Support configurable notifications:
+- 90 days.
+- 60 days.
+- 30 days.
+- 7 days.
+
+Provide:
+- Batch-wise expiry list.
+- Expired stock list.
+- Expiring inventory valuation.
+- FEFO suggestions.
+- Expired product billing restrictions.
+
+## 6.6 Stock Adjustments
+
+Support direct stock quantity corrections as selected during discovery.
+
+The implementation must also preserve adjustment history and identify the original and resulting quantity.
+
+## 6.7 Physical Stock Audit
+
+Allow the owner to:
+- Select all inventory or a category.
+- Enter actual physical quantity.
+- Compare system and physical stock.
+- Identify shortage or excess.
+- Review and approve adjustments.
+- View previous audit records.
+
+## 6.8 Stock Valuation
+
+The selected default valuation method is latest purchase price.
+
+Batch-wise purchase cost information must also be preserved for profitability and inventory analysis.
+
+## 6.9 Stock Transfers
+
+Support transfers between locations through transfer documents.
+
+Each transfer must record:
+- Source location.
+- Destination location.
+- Products.
+- Quantities.
+- Batches.
+- Dispatch details.
+- Received quantities.
+- Shortages or discrepancies.
+
+Each location retains its independent database and records.
+
+---
+
+# 7. PURCHASES AND SUPPLIERS
+
+## 7.1 Supplier Profiles
+
+Maintain:
+- Supplier name.
+- Contact details.
+- Address.
+- Purchase history.
+- Outstanding balance.
+- Payment history.
+- Supplier statements.
+
+## 7.2 Purchase Entry
+
+Support two workflows:
+
+1. Direct purchase entry.
+2. Purchase order followed by goods receiving.
+
+## 7.3 Purchase Invoice
+
+Record:
+- Supplier.
+- Invoice number.
+- Invoice date.
+- Products.
+- Quantities.
+- Purchase prices.
+- Applicable taxes.
+- Total amount.
+- Batch details.
+- Payment details.
+
+## 7.4 Purchase Orders
+
+Support:
+- Creating purchase orders.
+- Adding products and quantities.
+- Tracking delivery status.
+- Partial delivery.
+- Remaining pending quantities.
+- Closing or cancelling undelivered quantities.
+
+Ordered quantities must not be added to available stock until actually received.
+
+## 7.5 Purchase Price History
+
+Maintain a historical record of supplier purchase prices.
+
+When a new price is entered:
+- Save the new purchase record.
+- Preserve historical prices.
+- Allow the owner to decide whether future product pricing should be updated.
+
+## 7.6 Supplier Payments
+
+Support:
+- Partial payments.
+- Full payments.
+- Due dates.
+- Payment history.
+- Outstanding balances.
+- Supplier statements.
+
+## 7.7 Supplier Returns
+
+Support:
+- Batch-wise returns.
+- Return quantities.
+- Return reasons.
+- Supplier credit adjustments.
+- Payment adjustments.
+- Complete return history.
+
+---
+
+# 8. EXPENSE MANAGEMENT
+
+## 8.1 Expense Entry
+
+The initial expense-entry screen must be simple.
+
+Required fields:
+- Amount.
+- Category.
+
+Date, payment method and optional description may be recorded as supporting details.
+
+## 8.2 Expense Categories
+
+Provide standard categories:
+- Rent.
+- Electricity.
+- Salaries.
+- Transport/loading.
+- Packaging and stationery.
+- Fuel.
+- Repairs.
+- Other.
+
+Allow custom categories.
+
+## 8.3 Cash Withdrawals
+
+Support separate recording of:
+- Business expenses.
+- Personal cash withdrawals.
+
+Personal withdrawals must not automatically be treated as business expenses.
+
+## 8.4 Expense Reports
+
+Support:
+- Daily expenses.
+- Monthly expenses.
+- Category-wise totals.
+- Payment-method summaries.
+
+Recorded expenses must be available for business profitability reporting.
+
+---
+
+# 9. CASH MANAGEMENT
+
+## 9.1 Cash Tracking
+
+Automatically calculate:
+- Cash sales.
+- Cash repayments.
+- Cash refunds.
+- Recorded cash expenses.
+- Personal withdrawals.
+
+## 9.2 Daily Summary
+
+Display:
+- Total cash received.
+- Total cash expenses.
+- Personal withdrawals.
+- Expected cash balance.
+
+Physical cash counting and shortage/excess reconciliation can be provided as an optional owner operation.
+
+---
+
+# 10. REPORTS
+
+## 10.1 Sales Reports
+
+Provide:
+- Daily sales.
+- Weekly sales.
+- Monthly sales.
+- Custom date reports.
+- Product-wise sales.
+- Category-wise sales.
+- Customer-wise purchases.
+- Retail versus wholesale sales.
+- Payment-method summaries.
+- Returns and cancellations.
+
+## 10.2 Inventory Reports
+
+Provide:
+- Current stock.
+- Batch-wise stock.
+- Low-stock products.
+- Expiring products.
+- Expired products.
+- Stock movements.
+- Stock adjustments.
+- Stock valuation.
+- Damaged stock.
+
+## 10.3 Customer Reports
+
+Provide:
+- Customer outstanding.
+- Overdue accounts.
+- Customer purchase history.
+- Payment history.
+- Customer statements.
+
+## 10.4 Supplier Reports
+
+Provide:
+- Supplier outstanding.
+- Purchase history.
+- Payment history.
+- Purchase returns.
+- Supplier statements.
+
+## 10.5 Profitability Reports
+
+Display:
+- Estimated gross profit.
+- Product-wise profit.
+- Category-wise profit.
+- Returns and discounts.
+- Separate profitability view including recorded business expenses.
+
+The system must clearly identify estimates and must not present gross profit as net profit.
+
+## 10.6 Report Export
+
+Support:
+- PDF.
+- Excel.
+- CSV.
+
+Reports must support standard and custom date comparisons.
+
+---
+
+# 11. ANDROID COMPANION
+
+## 11.1 Device Pairing
+
+Pairing workflow:
+1. Owner opens device pairing in Windows.
+2. Windows displays a QR code.
+3. Owner scans the code with Android.
+4. Windows asks for owner confirmation.
+5. Device becomes authorized.
+6. Owner configures PIN or biometric unlocking.
+
+## 11.2 Read-Only Restrictions
+
+Android cannot:
+- Create bills.
+- Edit customer records.
+- Record payments.
+- Change inventory.
+- Create purchases.
+- Modify expenses.
+- Change shop settings.
+
+## 11.3 Synchronization
+
+Android receives information from the Windows computer over local Wi-Fi.
+
+Required behaviour:
+- Automatic refresh approximately every five minutes while connected.
+- Manual refresh option.
+- Last-updated timestamp.
+- Offline indicator.
+- Cached information when disconnected.
+
+## 11.4 Connected Devices
+
+The owner can:
+- View authorized devices.
+- See last connection information.
+- Revoke a device's access.
+
+## 11.5 Notifications
+
+Support:
+- Udhaar due and overdue.
+- Large credit sales.
+- Low stock.
+- Near-expiry products.
+- Purchase orders awaiting delivery.
+- Supplier payment due.
+- Unusual stock adjustments.
+- Invoice cancellations and returns.
+- Backup reminders.
+- Daily sales summary.
+
+Notification categories must be individually configurable.
+
+---
+
+# 12. SETTINGS AND LOCALIZATION
+
+## 12.1 Shop Profile
+
+Maintain:
+- Shop name.
+- Address.
+- Owner details.
+- Contact information.
+- GST registration status.
+- GSTIN where applicable.
+- State.
+- Financial year.
+
+## 12.2 Language
+
+Support:
+- English.
+- Marathi.
+- Hindi.
+
+The owner can change the application language.
+
+Invoice and receipt languages can be selected independently.
+
+## 12.3 Regional Settings
+
+Use:
+- INR.
+- Indian number formatting.
+- DD/MM/YYYY.
+- 12-hour time.
+- April–March financial year.
+
+## 12.4 Invoice Settings
+
+Allow:
+- Invoice prefix.
+- Sequential numbering.
+- Invoice layout customization.
+- Shop branding.
+- Customer and GST details.
+- Applicable separate numbering by invoice type.
+
+Cancelled invoice numbers must not be reused.
+
+---
+
+# 13. BACKUP AND RECOVERY
+
+## 13.1 Manual Backup
+
+Allow the owner to create a backup whenever required.
+
+Support:
+- USB drives.
+- External drives.
+- Owner-selected folders.
+
+## 13.2 Backup Reminders
+
+Remind the owner after a configurable period without a backup.
+
+## 13.3 Backup Protection
+
+Support:
+- Owner-created backup password.
+- Encryption.
+- Password verification during restoration.
+- Clear warning about forgotten-password risks.
+
+A secure recovery mechanism must be designed and verified before implementation. Developers must not have unrestricted hidden access to customer business records.
+
+## 13.4 Restoration
+
+Restore:
+- Products.
+- Inventory and batches.
+- Customers.
+- Udhaar.
+- Sales and invoices.
+- Payments.
+- Suppliers.
+- Purchases.
+- Expenses.
+- Settings.
+- Reports and transaction history.
+
+Protect newer data from accidental overwriting.
+
+## 13.5 Computer Replacement
+
+Provide a guided process:
+1. Install the application on the replacement computer.
+2. Select the backup.
+3. Verify the backup password.
+4. Restore records.
+5. Verify restored business data.
+6. Reconnect authorized Android devices.
+7. Verify that the business can resume operations.
+
+---
+
+# 14. SECURITY AND LICENSING
+
+## 14.1 Windows Login
+
+Use owner PIN login.
+
+## 14.2 Android Security
+
+Support:
+- PIN.
+- Biometric unlock.
+- QR-based pairing.
+- Device revocation.
+
+## 14.3 Trial
+
+- 15 days.
+- Full main-feature access.
+- No watermark.
+- Read-only mode after expiry.
+- Data retained until owner deletion.
+
+## 14.4 License
+
+- One-time purchase/installation fee.
+- Annual maintenance subscription.
+- Offline operation after activation.
+- No periodic internet checks.
+- Continued normal operation after maintenance expiry.
+
+## 14.5 Maintenance Benefits
+
+Active maintenance includes:
+- Bug fixes and security updates.
+- Technical support through WhatsApp and phone.
+
+Hands-on recovery and computer replacement assistance are charged separately.
+
+---
+
+# 15. SUPPORT MODULE
+
+Provide:
+- WhatsApp support.
+- Phone support.
+- Contact Support screen.
+- Basic help documentation.
+- Optional guided walkthroughs.
+
+Walkthroughs must be skippable.
+
+---
+
+# 16. IMPORT AND EXPORT
+
+## 16.1 Data Import
+
+Support Excel templates and manual entry.
+
+Import:
+- Products.
+- Opening stock.
+- Customers.
+- Existing Udhaar balances.
+- Suppliers.
+- Historical invoices.
+- Purchase records.
+- Payment history.
+
+Import process:
+1. Download or use the import template.
+2. Fill in existing business records.
+3. Upload the file.
+4. Validate data.
+5. Show missing or duplicate information.
+6. Allow owner review.
+7. Confirm import.
+8. Save imported records.
+
+## 16.2 Complete Data Export
+
+Allow the owner to export:
+- Customers and Udhaar.
+- Products and inventory.
+- Sales invoices.
+- Payment history.
+- Suppliers.
+- Purchases.
+- Expenses.
+- Stock movements.
+- Reports.
+
+Support suitable PDF, Excel and CSV exports.
+
+---
+
+# 17. POWER FAILURE AND DATA PROTECTION
+
+The application must:
+- Save important changes as they happen.
+- Preserve unfinished bills.
+- Recover the last safe working state.
+- Prevent duplicate invoices.
+- Prevent duplicate payments.
+- Identify transactions requiring confirmation after unexpected shutdown.
+
+The application must be tested against unexpected shutdowns and power failures.
+
+---
+
+# 18. NON-FUNCTIONAL REQUIREMENTS
+
+These requirements describe how well the software must work.
+
+### Reliability
+- Transactions must not silently disappear.
+- Financial records must remain consistent.
+- Stock changes must be traceable.
+- Application crashes must not corrupt the entire database.
+
+### Performance
+- Billing screens should respond quickly.
+- Product search should remain responsive with large product lists.
+- Reports should handle growing transaction histories.
+- Local Android refresh should not interrupt Windows billing.
+
+### Usability
+- Simple navigation.
+- Readable text.
+- Keyboard shortcuts.
+- Minimal unnecessary confirmation windows.
+- Clear error messages.
+- No technical terminology where simpler wording is possible.
+
+### Compatibility
+- Windows desktop computers.
+- Windows-supported printers.
+- Android phones.
+- Existing shop Wi-Fi networks.
+- Local direct connection alternatives when no router is available.
+
+---
+
+# 19. ACCEPTANCE PRINCIPLE
+
+A feature is not considered complete simply because its screen exists.
+
+It must:
+1. Perform the required operation.
+2. Save the correct data.
+3. Preserve transaction history.
+4. Handle invalid inputs.
+5. Work without internet where required.
+6. Display understandable results.
+7. Be tested against relevant business scenarios.
+
+---
+
+# 20. VERSION 1.0 EXCLUSIONS
+
+The following must not be added without a separate product decision:
+
+- AI Sahayak.
+- Employee management.
+- Cloud synchronization.
+- Remote access.
+- Automated WhatsApp messaging.
+- SMS messaging.
+- Android transaction entry.
+- Multiple GST registrations per installation.
+- Automatic supplier ordering.
+- Manufacturer management.
+- Distributor management.
+
+**End of Document 02.**

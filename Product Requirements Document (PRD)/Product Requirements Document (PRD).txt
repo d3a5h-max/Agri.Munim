@@ -1,0 +1,331 @@
+# Product Requirements Document (PRD)
+## Agricultural Retail Management Software
+
+**Document:** 01 of 10  
+**Status:** Initial Draft — Based on Completed Product Discovery  
+**Target Market:** India  
+**Primary Platform:** Windows Desktop  
+**Companion Platform:** Android  
+**Initial Release:** Version 1.0
+
+---
+
+## 1. Product Vision
+
+Build a simple, reliable and affordable business management platform for agricultural retail shops across India.
+
+The software should help agricultural retailers manage their entire shop from one place, including billing, GST invoices, inventory, batches, expiry dates, customer credit (Udhaar), supplier purchases, expenses and business reports.
+
+The product must be designed for shop owners who may have limited technical knowledge. Everyday operations should be straightforward, fast and understandable.
+
+The software should work without an internet connection after initial activation and registration.
+
+## 2. Target Customers
+
+The initial target customers are:
+
+- Agricultural input retailers.
+- Fertilizer and pesticide shops.
+- Seed retailers.
+- Agricultural equipment and irrigation stores.
+- Animal feed and veterinary product retailers.
+- Organic farming input stores.
+- Shops selling multiple agricultural product categories.
+- Retailers handling both retail and wholesale transactions.
+
+Standalone manufacturers, distributors and service-only businesses are outside the initial target market.
+
+## 3. Platforms
+
+### Windows desktop application
+
+The Windows application is the primary business system.
+
+It handles:
+- Billing and invoicing.
+- GST calculations.
+- Inventory and batch management.
+- Customer and Udhaar records.
+- Purchases and suppliers.
+- Expenses and reports.
+- Settings, backup and restoration.
+
+### Android companion application
+
+The Android application is exclusively for the shop owner.
+
+It provides read-only access to:
+- Business dashboard.
+- Sales information.
+- Product availability and inventory.
+- Customer profiles and outstanding Udhaar.
+- Payment history.
+- Supplier dues.
+- Expenses and reports.
+- Business notifications.
+
+The Android application must not create or modify business transactions.
+
+It connects to the Windows computer through the shop's local Wi-Fi network. It does not provide remote access outside the shop.
+
+## 4. Core Product Principles
+
+1. Offline-first: Normal business operations must not depend on internet connectivity.
+2. Simplicity: Avoid unnecessary settings, complicated screens and technical language.
+3. Accuracy: Preserve reliable financial, inventory and customer records.
+4. Transparency: Show understandable transaction histories.
+5. Data ownership: Retailers must be able to export their business information.
+6. Local operation: Each shop location maintains its own independent records.
+7. Practical usability: Optimize billing for keyboard and mouse operation on Windows.
+8. Regional accessibility: Support English, Marathi and Hindi.
+
+## 5. Version 1.0 Feature Scope
+
+### 5.1 Billing and GST
+
+The system must support:
+- Product search and category browsing.
+- Batch selection and quantity editing.
+- Retail and wholesale pricing.
+- Percentage and fixed discounts.
+- Bill-level discounts.
+- Configurable discount limits.
+- Minimum selling price restrictions.
+- Customer selection and walk-in billing.
+- Cash, UPI, bank transfer and Udhaar.
+- Partial and split payments.
+- GST calculations and compliant invoices.
+- Invoice printing and PDF generation.
+- WhatsApp and email sharing.
+- Invoice cancellation and return management.
+- Held bills and bill recovery.
+
+Supported invoice formats include A4 and 58mm/80mm thermal printing.
+
+### 5.2 Inventory Management
+
+The system must support:
+- Product catalogue and manual product entry.
+- Product categories and custom categories.
+- Product-specific attributes.
+- Multiple batches per product.
+- Batch-wise purchase prices and quantities.
+- Manufacturing and expiry dates where applicable.
+- FEFO batch suggestions.
+- Manual batch selection.
+- Low-stock alerts.
+- Expiry notifications.
+- Damaged and expired stock segregation.
+- Stock adjustments and physical stock audits.
+- Stock valuation and movement reports.
+- Branch-to-branch stock transfers.
+
+### 5.3 Customers and Udhaar
+
+The system must support:
+- Customer profiles.
+- Unique customer IDs.
+- Customer purchase histories.
+- Invoice and payment histories.
+- Partial payments.
+- Multiple outstanding bills.
+- Configurable payment allocation.
+- Customer account statements.
+- Overdue notifications.
+- WhatsApp payment reminders.
+- Customer categories.
+- Customer returns and refunds.
+
+Customer credit limits are not part of the initial release.
+
+### 5.4 Purchases and Suppliers
+
+The system must support:
+- Supplier profiles.
+- Purchase invoices.
+- Purchase orders.
+- Direct purchase entries.
+- Partial deliveries.
+- Batch-wise stock receiving.
+- Supplier payment records.
+- Partial and full payments.
+- Supplier outstanding balances.
+- Purchase returns.
+- Supplier statements.
+- Purchase-price history.
+
+### 5.5 Expenses and Cash Management
+
+The system must support:
+- Simple expense recording using amount and category.
+- Standard and custom expense categories.
+- Business expenses.
+- Personal cash withdrawals.
+- Automatic calculation of cash sales and recorded cash expenses.
+- Daily cash summaries.
+
+### 5.6 Reports and Dashboard
+
+The dashboard must include:
+- Today's Sales.
+- Cash Received.
+- Udhaar Pending.
+- Expiring Soon.
+- Weekly sales chart.
+- Daily, weekly, monthly and custom date views.
+- Overdue customer list.
+- Top-selling products.
+- Business Alerts and Action Centre.
+
+Reports must support PDF, Excel and CSV exports where appropriate.
+
+### 5.7 Android Companion
+
+The Android app must:
+- Connect through local Wi-Fi.
+- Pair through a QR code displayed by Windows.
+- Support multiple authorized owner devices.
+- Support PIN or biometric unlocking.
+- Display cached information when disconnected.
+- Show the last synchronization time.
+- Display an offline indicator.
+- Allow the owner to revoke connected devices.
+- Provide configurable notifications.
+
+### 5.8 Backup and Recovery
+
+The system must support:
+- Manual backups.
+- Backup to USB or another selected location.
+- Password-protected backups.
+- Configurable backup reminders.
+- Complete business-data export.
+- Guided restoration.
+- Computer replacement assistance.
+
+Backup restoration must protect existing data from accidental overwriting.
+
+## 6. User Types
+
+Version 1.0 has one operational user type:
+
+**Shop Owner**
+- Controls the Windows application.
+- Manages all business transactions.
+- Controls settings and backups.
+- Authorizes Android devices.
+- Monitors business information through Android.
+
+Employee accounts and employee permissions are excluded.
+
+## 7. Offline and Connectivity Requirements
+
+Normal Windows operations must continue without internet.
+
+Internet is required for:
+- Initial trial registration.
+- Initial license activation.
+- Checking for software updates when available.
+
+The Windows computer and Android companion communicate over the shop's local network.
+
+Each shop location maintains an independent database. Cloud synchronization and remote access are excluded from version 1.0.
+
+## 8. Languages and Regional Formatting
+
+Supported interface languages:
+- English.
+- Marathi.
+- Hindi.
+
+The system must use:
+- Indian Rupee (INR).
+- Indian number formatting.
+- DD/MM/YYYY dates.
+- 12-hour time format by default.
+- April–March financial year.
+
+Invoice language can be selected independently for each document.
+
+## 9. Trial and Licensing
+
+- 15-day trial.
+- Main features available during the trial.
+- No watermark or trial feature restrictions.
+- Read-only mode after trial expiry.
+- Trial data retained until the owner deletes it.
+- One-time installation/purchase fee.
+- Annual maintenance subscription.
+- No periodic internet verification after activation.
+- Software continues working after maintenance expiry.
+- Updates and official technical support require active maintenance.
+
+## 10. Explicitly Excluded from Version 1.0
+
+- AI Sahayak.
+- Employee accounts and employee activity tracking.
+- Cloud synchronization.
+- Remote Android access.
+- Android billing and transaction creation.
+- Automated WhatsApp messaging.
+- SMS reminders.
+- Multiple GST registrations per installation.
+- Automatic purchasing or supplier ordering.
+- Manufacturer and distributor management.
+- Service-only business management.
+
+AI Sahayak may be considered in a later release after validating demand and operating costs.
+
+## 11. Product Design Direction
+
+The application will use the supplied Windows dashboard and billing screenshots as visual references.
+
+The design direction:
+- Clean white background.
+- Light green highlights.
+- Dark, readable text.
+- Permanent left navigation sidebar.
+- Simple summary cards.
+- Clear tables and charts.
+- Fixed dashboard layout.
+- Keyboard-friendly billing.
+- Minimal configuration.
+
+The dashboard will replace the previously considered AI panel with a Business Alerts and Action Centre.
+
+## 12. Success Criteria
+
+The first release should be considered successful when:
+
+1. A shop owner can complete routine billing without technical assistance.
+2. GST invoices are generated correctly for supported business scenarios.
+3. Inventory and batch quantities remain accurate after purchases, sales and returns.
+4. Udhaar balances and customer payment histories remain consistent.
+5. The application operates without internet after activation.
+6. Android devices can access the latest available local business information.
+7. Backup and restoration preserve business records.
+8. Owners can export their business information.
+9. English, Marathi and Hindi are usable throughout the application.
+10. Pilot retailers can use the software for real business operations with minimal assistance.
+
+## 13. Items Requiring Verification
+
+Before implementation, the development and compliance teams must verify:
+
+- Current Indian GST invoice and return requirements.
+- Applicable tax treatment for product categories.
+- Invoice cancellation and credit/debit note rules.
+- Legal requirements for invoice numbering and record retention.
+- Secure backup encryption and password recovery.
+- Windows printer compatibility.
+- Local Wi-Fi discovery and connection security.
+- Secure offline license activation and replacement-PC recovery.
+- Financial calculation and rounding rules.
+
+## 14. Development Principle
+
+The first release must prioritize correctness, stability and ease of use over unnecessary complexity.
+
+No AI functionality should be introduced into the first release.
+
+The product must be designed around the actual working conditions of Indian agricultural retailers, not around the assumptions of a generic urban retail POS system.

@@ -1,0 +1,371 @@
+# Document 8: Technical Architecture Blueprint
+
+**Product:** AgriMunim  
+**Release:** Version 1.0  
+**Architecture:** Offline-first Windows desktop application with local database and Android read-only companion.
+
+## 1. Architecture objective
+
+Build a reliable shop-management system that works without internet access.
+
+The Windows computer is the primary operating system for the shop. It stores the business data and performs all transactions.
+
+Android phones connect locally and display read-only information to the owner.
+
+There is no cloud backend or cloud database requirement for Version 1.
+
+## 2. High-level architecture
+
+<CodeBlock language="mermaid" editable>
+flowchart TB
+    subgraph Windows["Windows Computer"]
+        UI[Desktop User Interface]
+        APP[Business Logic]
+        API[Local Network Service]
+        DB[(Local Database)]
+        BACKUP[Backup and Restore]
+        UI --> APP
+        APP --> DB
+        API --> APP
+        BACKUP --> DB
+    end
+
+    subgraph Android["Owner Android Phones"]
+        MOBILE[Android Companion]
+        CACHE[Local Read-only Cache]
+        MOBILE --> CACHE
+    end
+
+    API <-->|Authenticated Local Connection| MOBILE
+    INTERNET[Internet] -.->|Activation and Updates| APP
+</CodeBlock>
+
+## 3. Recommended technology direction
+
+The following is a recommended starting point, not a previously confirmed technology decision.
+
+| Component | Recommended direction |
+|---|---|
+| Windows desktop | .NET with a Windows desktop UI framework |
+| Windows business logic | C# application services |
+| Local database | SQLite |
+| Android application | .NET MAUI or another maintained Android framework |
+| Local communication | Authenticated HTTPS over the shop LAN |
+| Data format | JSON API responses |
+| Backup | Encrypted database backup package |
+| Reporting | PDF, Excel and CSV generation |
+| Installer | Signed Windows installation package |
+
+### Technology selection rule
+
+The development team should confirm framework support, long-term maintenance, printer compatibility, Android support and offline reliability before committing to the final stack.
+
+Do not mix multiple frameworks without a clear reason.
+
+## 4. Windows application structure
+
+Separate the Windows application into logical parts:
+
+### A. User interface
+
+Responsible for:
+
+- Dashboard.
+- Billing.
+- Stock.
+- Udhaar.
+- Purchases.
+- Customers.
+- Suppliers.
+- Expenses.
+- Reports.
+- Settings.
+
+The interface should not directly contain complicated financial calculations.
+
+### B. Business logic
+
+Responsible for:
+
+- Invoice calculation.
+- GST calculation.
+- Payment allocation.
+- Stock deduction.
+- Batch selection.
+- Purchase receiving.
+- Returns.
+- Expense calculation.
+- Report generation.
+- Validation rules.
+
+### C. Data access
+
+Responsible for reading and saving business records in the local database.
+
+### D. Local communication service
+
+Responsible for securely serving read-only data to paired Android devices.
+
+### E. Backup and recovery service
+
+Responsible for backup creation, encryption, verification and restoration.
+
+## 5. Database design
+
+Use a relational database with clear relationships between records.
+
+Suggested main entities:
+
+| Entity | Purpose |
+|---|---|
+| Business | Shop profile and business settings |
+| Product | Product master information |
+| Category | Product categories |
+| ProductUnit | Units and conversions |
+| Batch | Batch and expiry information |
+| StockMovement | Stock increases and decreases |
+| Customer | Customer profiles |
+| Supplier | Supplier profiles |
+| SalesInvoice | Invoice header |
+| SalesInvoiceItem | Individual invoice products |
+| Payment | Payments received |
+| PaymentAllocation | Payment-to-invoice allocation |
+| SalesReturn | Customer return records |
+| Purchase | Purchase invoice |
+| PurchaseItem | Purchased products and quantities |
+| PurchaseOrder | Purchase order records |
+| SupplierPayment | Payments to suppliers |
+| PurchaseReturn | Supplier return records |
+| Expense | Business expenses |
+| CashMovement | Relevant cash movements |
+| StockAudit | Physical stock audit records |
+| StockTransfer | Inter-location transfer records |
+| Notification | Business notification records |
+| Device | Paired Android devices |
+| AppSettings | Application settings |
+| License | License and activation information |
+| AuditLog | Important record-change history |
+
+The developer must define exact fields, keys, indexes and relationships during implementation.
+
+## 6. Data integrity
+
+Financial operations must use database transactions.
+
+For example, saving an invoice must ensure that:
+
+- The invoice is saved.
+- Invoice items are saved.
+- Payments are saved.
+- Stock movements are recorded.
+- Customer balance is updated or recalculated.
+
+If one essential part fails, the system must roll back the incomplete operation rather than leaving inconsistent records.
+
+Use unique identifiers for important records. Do not rely only on visible invoice numbers.
+
+## 7. Stock and batch architecture
+
+Stock should be represented through product and batch records.
+
+Stock movement records should preserve:
+
+- Product.
+- Batch.
+- Quantity change.
+- Movement type.
+- Related invoice or purchase.
+- Date and time.
+- Previous and resulting quantity where appropriate.
+
+The current stock balance should be consistent with the underlying movements.
+
+The implementation must define how opening stock, adjustments, returns, transfers and negative-stock overrides affect stock calculations.
+
+## 8. Financial calculations
+
+Centralize calculations in reusable business services.
+
+Examples:
+
+- Invoice totals.
+- Discount calculation.
+- GST calculation.
+- Payment allocation.
+- Udhaar balance.
+- Supplier balance.
+- Cash position.
+- Stock valuation.
+- Profit reports.
+
+Avoid implementing the same calculation separately in multiple screens.
+
+Use appropriate decimal precision for currency and quantities. Define and test rounding rules.
+
+## 9. Android communication architecture
+
+The Windows computer hosts a local authenticated service.
+
+Android connects through the shop's local network.
+
+Recommended communication principles:
+
+- Encrypted local connection.
+- Device pairing and authentication.
+- Read-only API permissions.
+- Limited data retrieval.
+- Last-refresh timestamp.
+- Local Android cache.
+- Device revocation.
+- No public internet exposure.
+
+The Android application must not receive permission to create or modify transactions.
+
+The Windows service must enforce read-only access even if an Android user attempts to send an unauthorized request.
+
+## 10. Android cache
+
+Cache only the information needed for the companion experience.
+
+Suggested cached information:
+
+- Dashboard summaries.
+- Product and stock information.
+- Customer balances.
+- Customer transaction history.
+- Supplier balances.
+- Reports.
+- Notifications.
+
+Each cached dataset should record its last successful refresh time.
+
+The interface must clearly show when information is stale.
+
+## 11. Security design
+
+- Use secure local authentication.
+- Protect the local database.
+- Encrypt local network traffic.
+- Store device credentials securely.
+- Use owner PIN for Windows access.
+- Support Android PIN or biometric unlock.
+- Support device revocation.
+- Protect backup files with encryption.
+- Never store passwords as plain text.
+- Avoid hidden master passwords or unrestricted developer access.
+- Record important financial changes.
+
+Password recovery must use a secure, verified process. If a backup password cannot be recovered safely, explain the risk before the owner creates the backup.
+
+## 12. License architecture
+
+- Trial registration occurs online.
+- Trial duration is 15 days.
+- License is activated online once.
+- Core operation continues offline indefinitely after activation.
+- License supports one installation at a time according to the purchased entitlement.
+- Replacement computer activation follows an approved transfer or recovery procedure.
+- Maintenance expiry does not disable the application.
+
+The licensing design must avoid requiring periodic internet checks.
+
+## 13. Backup architecture
+
+Create an encrypted backup package containing the business database and necessary configuration.
+
+The backup process must:
+
+1. Create a consistent database snapshot.
+2. Encrypt the backup.
+3. Verify the output.
+4. Report success or failure.
+5. Preserve the original database.
+
+Restore must verify the password and backup integrity before replacing current data.
+
+## 14. Printer and document architecture
+
+The Windows application should support:
+
+- A4 printers.
+- 58 mm thermal printers.
+- 80 mm thermal printers.
+- PDF generation.
+- Excel exports.
+- CSV exports.
+
+Printing should use the Windows printer system and installed printer drivers.
+
+Invoice layout must adapt to the selected paper size.
+
+Android printing is not required.
+
+## 15. Catalogue architecture
+
+The application should support:
+
+- A bundled ready-made catalogue.
+- Manual product creation.
+- Optional catalogue update when internet is available.
+- Optional submission of missing products for review.
+
+The catalogue must not expose one shop's private prices, batches, supplier relationships or stock to another shop.
+
+A catalogue update must not overwrite shop-specific data.
+
+## 16. Error logging and diagnostics
+
+Maintain application logs for technical troubleshooting.
+
+Logs should record:
+
+- Application errors.
+- Failed database operations.
+- Failed backup and restore attempts.
+- Local connection failures.
+- Update failures.
+
+Logs must not unnecessarily expose sensitive customer information or backup passwords.
+
+Provide a simple way for the owner to share diagnostic information with support after reviewing what is included.
+
+## 17. Testing architecture
+
+Use separate test levels:
+
+- Unit tests for calculations and validation.
+- Integration tests for database operations.
+- Workflow tests for complete billing and purchase processes.
+- Network tests for Android pairing and refresh.
+- Recovery tests for interruption, backup and restore.
+- UI tests for major screens.
+- Real-device tests for printers and Android phones.
+
+## 18. Deployment
+
+Provide:
+
+- Windows installer.
+- First-launch setup.
+- Database initialization.
+- Desktop shortcut.
+- Version information.
+- Update mechanism with owner approval.
+- Uninstall process that does not silently delete business data.
+
+The installation process must explain where business data and backups are stored.
+
+## 19. Architecture decisions still to finalize
+
+1. Final Windows UI framework.
+2. Final Android framework.
+3. Final local API design.
+4. Exact database schema.
+5. Encryption implementation and key management.
+6. License recovery and device transfer mechanism.
+7. Printer compatibility matrix.
+8. Minimum supported Windows version.
+9. Minimum supported Android version.
+10. Supported data volume and performance targets.
+
+**End of Document 8.**

@@ -1,0 +1,336 @@
+# Document 5: Business Rules and Validation Logic
+
+**Product:** AgriMunim  
+**Release:** Version 1.0  
+**Purpose:** Define business calculations, validations, restrictions and record-handling rules.
+
+## 1. Rule categories
+
+Every rule belongs to one of four categories:
+
+- **Allow:** The action can proceed normally.
+- **Warn:** The owner sees a warning but may continue.
+- **Block:** The action cannot proceed until the issue is corrected.
+- **Confirm:** The owner must explicitly approve an important action.
+
+The application must explain warnings and errors in simple language.
+
+## 2. Business profile and setup rules
+
+1. Each installation represents one shop/location.
+2. Each installation supports one business profile and, where registered, one GST registration.
+3. The business can operate as retail or retail plus wholesale.
+4. The financial year defaults to April–March.
+5. The owner can update optional business details later.
+6. Trial registration requires shop name and owner mobile number.
+7. Internet is required for initial trial registration and license activation.
+8. Core business operations must work offline after activation.
+9. No employee accounts or employee permissions are part of Version 1.
+
+## 3. Product and catalogue rules
+
+### Product creation
+
+- A product can be selected from the shared catalogue or entered manually.
+- Shop-specific purchase price, selling price, stock and batches remain private.
+- Products must have a category and appropriate unit.
+- Category-specific fields should appear only when relevant.
+- Missing catalogue products can be entered manually and optionally submitted for catalogue review.
+- Products with transaction history should be deactivated rather than casually deleted.
+
+### Product units and packaging
+
+- Each product has a defined base or stock unit.
+- Purchase and sales units may differ.
+- Packaging conversions must be configured for the specific product.
+- Loose sales are allowed only where the product and its configured unit permit them.
+- The application must convert quantities consistently when stock is purchased and sold in different units.
+- The application must not assume that every bag, bottle or packet has the same quantity.
+
+### Product search
+
+Search should support product name, brand, category, subcategory and relevant composition or active ingredient information. Partial and forgiving spelling search is recommended, subject to performance testing.
+
+## 4. Batch and expiry rules
+
+1. Products that require batch tracking must have separate batch records.
+2. Each batch maintains its own quantity and purchase cost.
+3. Manufacturing and expiry dates are recorded where applicable.
+4. The system should suggest FEFO: First Expiring, First Out.
+5. The owner can manually select another eligible batch.
+6. Expired batches must be blocked from normal billing.
+7. Near-expiry batches trigger configurable alerts.
+8. Damaged, expired and recalled stock must be distinguishable from normal saleable stock.
+9. Sales and purchase returns must retain batch information wherever available.
+10. Batch quantities must update after sales, returns and stock adjustments.
+
+### Expiry alert periods
+
+Default alert periods:
+
+- 90 days.
+- 60 days.
+- 30 days.
+- 7 days.
+
+The owner can configure these periods.
+
+## 5. Billing rules
+
+### Invoice creation
+
+- A bill can be created for a selected customer or the general Walk-in Customer account.
+- Selecting a product adds it to the bill with quantity one.
+- The owner can edit quantity, batch, rate and permitted discount.
+- Applicable taxes are calculated using the product's configured tax classification and the business's GST status.
+- The invoice must display the relevant tax breakup.
+- Invoice numbering must be automatic and sequential according to the configured numbering rules.
+- Cancelled invoice numbers must never be reused.
+
+### Stock validation
+
+| Situation | Behaviour |
+|---|---|
+| Sufficient stock | Allow |
+| Insufficient stock | Warn and allow owner override |
+| Negative stock after sale | Warn and allow owner override |
+| Expired batch | Block normal sale |
+| Damaged stock | Block normal sale |
+| Recalled stock | Block normal sale |
+| Inactive product | Block new normal billing |
+
+An override must be recorded in transaction history.
+
+### Discounts and selling prices
+
+- Product-level discount can be a percentage or fixed rupee amount.
+- Bill-level discount can also be applied.
+- The owner configures a maximum discount.
+- Discounts above the configured maximum are blocked unless the owner changes the setting.
+- Selling below purchase cost is blocked unless the owner explicitly permits loss-making sales.
+- The owner can configure a minimum selling price.
+- Selling below the configured minimum is blocked unless the owner changes the setting.
+- The final invoice must show discounts transparently.
+
+### Held bills
+
+- Held bills do not count as completed sales.
+- Held bills do not permanently reduce stock.
+- A held bill can be resumed.
+- The owner can manually remove old held bills.
+- Removing a held bill must not create an invoice or payment record.
+
+## 6. GST and invoice rules
+
+The application must support the appropriate invoice type for the business's registration status and transaction.
+
+Potential document types include:
+
+- Regular GST tax invoice.
+- Bill of supply where applicable.
+- Non-GST bill for eligible unregistered businesses.
+- Credit note.
+- Debit note.
+
+### Tax calculation
+
+- Tax rates must be configurable by applicable product classification.
+- Intra-state and inter-state transactions must use the appropriate tax treatment.
+- CGST and SGST should be displayed for applicable intra-state transactions.
+- IGST should be displayed for applicable inter-state transactions.
+- Tax calculations and rounding must be consistent between invoice lines, invoice totals and reports.
+- HSN and GST details must be included where legally required.
+
+**Mandatory verification before release:** GST invoice requirements, composition-scheme restrictions, HSN requirements, tax rates, e-invoicing applicability, invoice numbering and record-retention requirements must be reviewed against current Indian GST rules by a qualified tax professional. The software must not treat this document as legal certification.
+
+## 7. Payment rules
+
+Supported payment methods:
+
+- Cash.
+- UPI.
+- Bank Transfer.
+- Udhaar.
+- Split Payment.
+
+Rules:
+
+1. The owner must select a payment method.
+2. The amount received must not be negative.
+3. Split-payment amounts must add up to the amount being paid.
+4. The unpaid remainder becomes Udhaar where the owner permits it.
+5. UPI payment can be recorded manually by amount; a transaction reference is not mandatory.
+6. A payment against an existing outstanding invoice must not create a new sale.
+7. Every payment must be associated with the appropriate customer or walk-in account and transaction.
+8. Duplicate payment submission must be prevented.
+9. Corrections must preserve the original record and change history.
+
+### Partial payment example
+
+Invoice total: ₹5,000  
+Amount received: ₹2,000  
+Remaining Udhaar: ₹3,000
+
+The invoice should show the total, received amount and outstanding amount separately.
+
+## 8. Udhaar and payment allocation rules
+
+- Customer balances must be calculated from credit sales, payments, returns and adjustments.
+- Oldest outstanding invoices should receive payments first by default.
+- The owner can manually change payment allocation.
+- Partial payments must be supported.
+- A customer statement must show previous balance, invoices, payments, returns and adjustments.
+- Overdue customers trigger notifications.
+- Overdue status does not automatically block new sales.
+- No customer credit-limit blocking is included in Version 1.
+- WhatsApp reminders are prepared for the owner to review and send manually.
+
+## 9. Purchase and supplier rules
+
+- Purchases can be entered directly or received against a purchase order.
+- Supplier invoice number, date, product, quantity, tax and total should be recorded.
+- Actual received quantity must be recorded separately from ordered quantity.
+- Remaining quantities stay pending.
+- Received quantities update stock.
+- Purchase price history must be preserved.
+- The owner decides whether a new purchase price should update the future selling price.
+- Supplier payments may be full or partial.
+- Supplier payment history and outstanding balances must be maintained.
+- Upcoming and overdue supplier payments trigger notifications.
+
+## 10. Purchase returns and sales returns
+
+### Sales returns
+
+Record:
+
+- Original invoice.
+- Customer.
+- Product.
+- Batch, where available.
+- Quantity.
+- Return condition.
+- Return reason.
+- Refund or Udhaar adjustment.
+
+Returned goods must not automatically become saleable stock. Their condition must determine whether they return to normal stock or a separate damaged/unsaleable category.
+
+### Purchase returns
+
+Record:
+
+- Supplier.
+- Original purchase.
+- Product and batch.
+- Quantity.
+- Reason.
+- Supplier credit or payment adjustment.
+
+All returns must update stock and financial balances consistently.
+
+## 11. Stock adjustment and audit rules
+
+- The owner can directly edit stock quantity.
+- Every change must automatically preserve the previous quantity, new quantity, difference, date and time.
+- Negative stock triggers a warning and allows owner override.
+- Physical stock audit compares recorded quantity with physical quantity.
+- The owner approves the completed audit.
+- Audit history must remain available.
+- Damaged and expired stock must be tracked separately.
+- Stock transfers must record dispatch, receipt and shortages.
+
+## 12. Cash and expense rules
+
+- Cash sales increase calculated cash received.
+- Cash expenses reduce calculated cash.
+- Personal cash withdrawals are recorded separately from business expenses.
+- Expenses require an amount and category.
+- Date, payment method and optional description should also be available.
+- Standard and custom expense categories are supported.
+- The cash position is a calculated figure; physical cash-count reconciliation is not mandatory for Version 1.
+
+## 13. Invoice cancellation and correction rules
+
+- Cancellation requires owner confirmation and a reason.
+- The original invoice must remain preserved.
+- Cancelled invoice numbers cannot be reused.
+- Stock and customer balances must be adjusted consistently.
+- A cancellation must be distinguishable from a sales return.
+- Completed invoices cannot be silently overwritten.
+- Limited corrections must preserve a complete change history.
+
+## 14. Reports and calculations
+
+Reports should support date filters and relevant product, category, customer, supplier and payment-method filters.
+
+Supported outputs:
+
+- PDF.
+- Excel.
+- CSV.
+
+Reports include sales, product performance, customer purchases, Udhaar, purchases, supplier balances, expenses, stock, stock movement, returns and profit.
+
+### Costing method decision still required
+
+The selected default for stock valuation is latest purchase price. Earlier requirements also included batch-wise purchase costs and weighted-average costing.
+
+Before development, the owner must confirm whether:
+
+- Latest purchase price is the only method used for all valuation and profit reports; or
+- Latest purchase price is the stock valuation default while batch-wise cost and weighted-average calculations remain available for selected reports.
+
+The application must clearly label the costing method used in every profit or valuation report.
+
+## 15. Notifications
+
+Notifications should be configurable by category.
+
+Supported events include:
+
+- Customer Udhaar due or overdue.
+- Large credit sales.
+- Low stock.
+- Near expiry.
+- Purchase order awaiting delivery.
+- Supplier payment due.
+- Unusual stock adjustments.
+- Invoice cancellation or return.
+- Backup reminder.
+
+Notifications must not silently modify business data.
+
+## 16. Data integrity rules
+
+- A saved invoice and its stock/payment effects must be treated as one business operation.
+- An interruption must not leave an invoice saved without its corresponding payment or stock effects.
+- Duplicate invoice and payment creation must be prevented.
+- Financial records must have an audit history.
+- A failed operation must explain whether it was saved or not.
+- Backups must be encrypted.
+- Restoring a backup must verify the data before replacing current records.
+
+## 17. Final release validation
+
+Before release, test at least:
+
+1. Cash invoice with sufficient stock.
+2. Split payment with remaining Udhaar.
+3. Sale from multiple batches.
+4. Expired-batch sale attempt.
+5. Negative-stock override.
+6. Discount above maximum.
+7. Sale below purchase cost.
+8. Partial customer repayment.
+9. Purchase with partial receipt.
+10. Supplier partial payment.
+11. Sales return with refund.
+12. Purchase return with supplier credit.
+13. Invoice cancellation.
+14. Stock audit.
+15. Backup and restore.
+16. Interrupted invoice save.
+17. Duplicate payment prevention.
+18. GST invoice calculations for verified test cases.
+
+**End of Document 5.**

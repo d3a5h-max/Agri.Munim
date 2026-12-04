@@ -1,0 +1,310 @@
+# Document 6: Offline-First and Data Synchronization Design
+
+**Product:** AgriMunim  
+**Release:** Version 1.0
+
+## 1. Purpose
+
+AgriMunim must remain usable when the shop has no internet connection.
+
+The Windows desktop computer is the primary system and stores the shop's business records locally. Android phones connect to the Windows computer through the shop's local network.
+
+There is no cloud synchronization in Version 1.
+
+## 2. Core architecture
+
+The system contains three main parts:
+
+1. Windows desktop application.
+2. Local business database on the Windows computer.
+3. Android owner companion application.
+
+The Windows computer is the source of truth for business information.
+
+<CodeBlock language="mermaid" editable>
+flowchart TD
+    A[Windows Desktop Application] --> B[Local Business Database]
+    C[Android Owner Phone 1] <-->|Shop Local Wi-Fi| A
+    D[Android Owner Phone 2] <-->|Shop Local Wi-Fi| A
+    E[Local Backup File] <-->|Manual Backup and Restore| B
+    F[Internet] -.->|Initial Activation and Updates| A
+</CodeBlock>
+
+## 3. Windows local database
+
+The database stores:
+
+- Business profile and settings.
+- Products and catalogue selections.
+- Stock and batches.
+- Sales and invoices.
+- Customer profiles.
+- Udhaar and payments.
+- Suppliers and purchases.
+- Expenses.
+- Returns and cancellations.
+- Stock movements and audits.
+- Reports and notification records.
+- License and application configuration.
+
+The database must be stored locally and protected from unauthorized access.
+
+## 4. Internet requirements
+
+### Internet required for
+
+- Initial trial registration.
+- Initial license activation.
+- Checking for software updates.
+- Downloading approved updates.
+- Optional shared catalogue updates.
+
+### Internet not required for
+
+- Creating invoices.
+- Recording payments.
+- Managing customers.
+- Managing Udhaar.
+- Managing stock and batches.
+- Recording purchases.
+- Recording expenses.
+- Viewing local reports.
+- Creating local backups.
+- Connecting Android through the shop's local network.
+
+The application must never block normal business operations merely because internet access is unavailable.
+
+## 5. Local network communication
+
+Android connects to the Windows computer through the existing shop Wi-Fi router.
+
+An alternative direct local connection should be provided for shops without a router, subject to hardware and Windows network compatibility testing.
+
+### Connection requirements
+
+- Android and Windows must be on the same reachable local network.
+- The Windows application exposes only the services needed by the companion app.
+- The connection must be authenticated.
+- The owner must approve device pairing.
+- Communication must be encrypted.
+- The application must not expose the local business database to the public internet.
+
+## 6. Device pairing
+
+1. Owner opens Connected Devices in Windows Settings.
+2. Windows generates a pairing QR code.
+3. Owner scans the code from Android.
+4. Windows displays the device requesting access.
+5. Owner confirms.
+6. Android completes pairing.
+7. Owner configures PIN or biometric unlock.
+
+The owner can view paired devices, last connection time and revoke access.
+
+Multiple Android phones are supported.
+
+## 7. Android permissions and restrictions
+
+Android is read-only.
+
+It can retrieve:
+
+- Dashboard information.
+- Product and stock details.
+- Customer and Udhaar details.
+- Payment history.
+- Supplier balances and purchase history.
+- Expenses and reports.
+- Notifications.
+
+It cannot create or modify business transactions.
+
+The Windows application must enforce this restriction, not merely hide editing buttons in Android.
+
+## 8. Refresh behaviour
+
+When connected:
+
+- Android automatically refreshes every five minutes.
+- Owner can manually refresh.
+- The app displays the last successful refresh time.
+
+When disconnected:
+
+- Android shows the last cached information.
+- The disconnected indicator remains visible.
+- Cached information must never be represented as live data.
+- The app attempts to reconnect when local connectivity returns.
+
+## 9. Data consistency
+
+The Windows database is authoritative.
+
+Android displays a read-only copy of selected information. It does not send transaction changes back to Windows.
+
+If a Windows transaction changes while Android is disconnected, the updated information becomes available after the next successful refresh.
+
+The system should avoid displaying partially updated data. A refresh should either show a consistent data snapshot or explain that refresh failed.
+
+## 10. Notifications
+
+Windows detects business events and stores notification records locally.
+
+Examples:
+
+- Udhaar overdue.
+- Low stock.
+- Near expiry.
+- Supplier payment due.
+- Unusual stock adjustment.
+- Invoice cancellation.
+
+When Android is connected, it retrieves new notifications.
+
+When Android is disconnected, notifications remain stored and are retrieved after reconnection.
+
+No cloud push-notification service is required for the local-only design. Notifications can appear in the app when it reconnects. Any future operating-system notification delivery mechanism must be evaluated separately.
+
+## 11. Multiple shop locations
+
+Each location has:
+
+- Its own Windows computer.
+- Its own local database.
+- Its own settings.
+- Its own backup files.
+- Its own Android pairing.
+
+There is no automatic cloud consolidation or central dashboard.
+
+Stock transfers between locations are recorded through dispatch and receipt records. Each location confirms its own side of the transfer.
+
+## 12. Data protection
+
+- Protect the local database against unauthorized access.
+- Use secure authentication for Android connections.
+- Encrypt local network communication.
+- Validate all incoming requests.
+- Store Android access credentials securely.
+- Allow the owner to revoke devices.
+- Avoid exposing unnecessary customer information.
+- Record important changes in audit history.
+
+## 13. Backup design
+
+Backups are created manually by the owner.
+
+The application should:
+
+1. Ask for a backup destination.
+2. Require an owner-created backup password.
+3. Create an encrypted backup.
+4. Verify the backup file.
+5. Display the result and backup date.
+
+The owner can save backups to USB or another selected location.
+
+The application reminds the owner after a configurable number of days without a backup.
+
+It does not automatically create or restore backups in Version 1.
+
+## 14. Restore design
+
+Restore should:
+
+1. Select a backup file.
+2. Request the backup password.
+3. Verify the file.
+4. Display business name and backup date.
+5. Warn that current data will be replaced.
+6. Require confirmation.
+7. Restore the data.
+8. Verify database consistency.
+9. Display the result.
+
+If restore fails, the application must not leave the database in a partially restored state.
+
+## 15. Power failure and interruption recovery
+
+The application should:
+
+- Save important changes as they occur.
+- Preserve unfinished held bills.
+- Prevent duplicate invoices.
+- Prevent duplicate payments.
+- Use safe database transactions for financial operations.
+- Recover the last consistent database state after unexpected shutdown.
+- Identify operations whose completion status is uncertain.
+
+The owner must receive a clear message after recovery.
+
+## 16. Computer replacement
+
+When the Windows computer fails:
+
+1. Install AgriMunim on the replacement computer.
+2. Activate the license through the approved recovery process.
+3. Restore the latest backup.
+4. Verify the business data.
+5. Test invoice and stock records.
+6. Pair Android devices again.
+
+If the old computer is available, deactivate the license there before activating the replacement where possible.
+
+## 17. License operation offline
+
+After successful activation:
+
+- The application continues working offline indefinitely.
+- No periodic internet license check is required.
+- Maintenance expiry does not disable the application.
+- License transfer to a replacement computer follows the verified recovery procedure.
+
+## 18. Updates
+
+When internet is available:
+
+1. Check for updates.
+2. Notify the owner.
+3. Explain important fixes and changes.
+4. Recommend a backup before major updates.
+5. Ask permission before installation.
+6. Allow postponement.
+
+An update must not silently change business records or settings.
+
+## 19. Performance requirements
+
+The application should be designed to:
+
+- Open quickly on supported Windows computers.
+- Search products and customers without unnecessary delay.
+- Save invoices reliably.
+- Handle growing transaction history.
+- Refresh Android data efficiently.
+- Avoid transferring the full database to Android.
+- Keep reports responsive for normal shop workloads.
+
+Exact performance targets must be established and tested against realistic sample data and the minimum supported hardware.
+
+## 20. Offline and recovery test cases
+
+Test:
+
+1. Windows billing with no internet.
+2. Windows reporting with no internet.
+3. Android connection over shop Wi-Fi.
+4. Android disconnection during refresh.
+5. Android reconnection after a transaction.
+6. Two or more paired Android phones.
+7. Device revocation.
+8. Windows restart during invoice creation.
+9. Power failure during payment recording.
+10. Backup to USB.
+11. Restore from a valid backup.
+12. Restore with an incorrect password.
+13. Restore from a damaged backup.
+14. Computer replacement.
+15. License activation and offline operation.
+
+**End of Document 6.**

@@ -1,0 +1,1121 @@
+# DOCUMENT 03 — USER WORKFLOWS
+## Agricultural Retail Management Software
+
+**Version:** 1.0 Draft  
+**Primary User:** Agricultural Shop Owner  
+**Primary Platform:** Windows Desktop  
+**Companion Platform:** Android  
+**Status:** Based on completed product discovery
+
+---
+
+# 1. WORKFLOW: FIRST-TIME INSTALLATION AND REGISTRATION
+
+## Objective
+Help a shop owner install the software and start using it without requiring technical knowledge.
+
+### Step 1: Download and Install
+1. Owner downloads the Windows installer.
+2. Opens the installer.
+3. Follows the installation instructions.
+4. Software installs on the Windows computer.
+5. Application shortcut appears on the desktop.
+
+### Step 2: Start Free Trial
+1. Owner opens the application.
+2. Registration screen appears.
+3. Owner enters:
+   - Shop name.
+   - Owner's mobile number.
+4. Owner verifies registration as required.
+5. Software activates the 15-day trial.
+
+Internet is required for initial trial registration.
+
+### Step 3: Shop Setup Wizard
+
+The software displays a guided setup wizard.
+
+Owner enters:
+
+1. Shop name and address.
+2. Owner name and contact details.
+3. Business type:
+   - Retail.
+   - Retail and wholesale.
+4. GST registration status.
+5. GSTIN, if registered.
+6. State.
+7. Preferred application language.
+8. Financial year.
+9. Invoice preferences.
+
+Optional information can be skipped and added later.
+
+### Step 4: Initial Dashboard
+
+After setup:
+- Software opens the main dashboard.
+- Empty summary cards are displayed.
+- Owner is guided towards adding products and opening stock.
+- Help walkthroughs are available but can be skipped.
+
+**Expected result:** The shop is registered and ready for initial data entry.
+
+---
+
+# 2. WORKFLOW: ADDING PRODUCTS TO THE SHOP
+
+## Objective
+Allow the owner to create products quickly without entering unnecessary information.
+
+### Step 1: Open Product Management
+1. Owner opens Stock.
+2. Selects Products.
+3. Clicks Add Product.
+
+### Step 2: Find Existing Product
+
+Owner can:
+- Search the shared agricultural product catalogue.
+- Browse categories.
+- Search by product name, brand or relevant product attributes.
+
+### Step 3: Select or Create
+
+If the product exists:
+1. Select the product.
+2. Review its details.
+3. Enter shop-specific information.
+
+If the product does not exist:
+1. Select Add New Product.
+2. Enter product name.
+3. Select category.
+4. Enter manufacturer or brand.
+5. Enter applicable product-specific attributes.
+6. Save the product.
+
+The owner may optionally submit a newly created product for shared catalogue review.
+
+### Step 4: Set Shop Pricing
+
+Enter:
+- Purchase price.
+- Retail selling price.
+- Wholesale selling price, if applicable.
+- Minimum selling price.
+- Discount limits, where applicable.
+
+### Step 5: Save
+
+Software:
+- Saves the product.
+- Makes it available for billing.
+- Makes it available for stock entry.
+- Preserves the retailer's private pricing information.
+
+**Expected result:** The product becomes available in the shop's product list.
+
+---
+
+# 3. WORKFLOW: OPENING STOCK ENTRY
+
+## Objective
+Record the inventory already present when the shop starts using the software.
+
+### Step 1: Open Opening Stock
+1. Owner opens Stock.
+2. Selects Opening Stock.
+3. Chooses manual entry or Excel import.
+
+### Step 2: Select Product
+
+Owner selects an existing product or adds a missing product.
+
+### Step 3: Enter Stock Details
+
+For products without batch tracking:
+- Total available quantity.
+- Purchase cost.
+- Applicable unit.
+
+For batch-tracked products:
+- Batch number.
+- Quantity.
+- Purchase price.
+- Manufacturing date, where applicable.
+- Expiry date, where applicable.
+
+### Step 4: Review Stock
+
+Software displays:
+- Products entered.
+- Total quantities.
+- Batch details.
+- Opening stock valuation.
+
+### Step 5: Confirm
+
+Owner reviews and confirms the opening stock.
+
+Software:
+- Records opening stock.
+- Creates inventory records.
+- Makes stock available for billing.
+- Preserves the opening stock history.
+
+**Expected result:** The shop's existing inventory is available in the system.
+
+---
+
+# 4. WORKFLOW: DAILY SHOP OPENING
+
+## Objective
+Help the owner understand the shop's current business position.
+
+### Step 1: Open Application
+1. Owner starts the Windows application.
+2. Enters the owner PIN.
+3. Dashboard opens.
+
+### Step 2: Review Dashboard
+
+Owner checks:
+- Today's Sales.
+- Cash Received.
+- Udhaar Pending.
+- Expiring Soon.
+
+### Step 3: Review Business Alerts
+
+Owner can inspect:
+- Overdue customers.
+- Low-stock products.
+- Products nearing expiry.
+- Supplier payment dues.
+- Pending purchase deliveries.
+- Backup reminders.
+
+### Step 4: Begin Operations
+
+Owner can move directly to:
+- Billing.
+- Inventory.
+- Udhaar.
+- Purchases.
+- Other modules.
+
+**Expected result:** Owner understands the shop's current position before beginning business operations.
+
+---
+
+# 5. WORKFLOW: BILLING A FARMER
+
+## Objective
+Create a correct invoice quickly while preserving product, batch, customer and payment information.
+
+### Step 1: Open Billing
+1. Owner opens Billing.
+2. New billing screen appears.
+
+### Step 2: Select Customer
+
+Owner can:
+- Search an existing customer.
+- Select a customer.
+- Create a new customer.
+- Use the general Walk-in Customer account.
+
+When an existing customer is selected, the screen displays:
+- Customer name.
+- Village.
+- Mobile number.
+- Outstanding Udhaar.
+
+### Step 3: Add Products
+
+Owner can use either:
+- Product search.
+- Category browsing.
+
+Search results show:
+- Product name.
+- Brand.
+- Available stock.
+- Selling price.
+- Batch and expiry information, where applicable.
+
+### Step 4: Add Product to Bill
+
+1. Owner selects a product.
+2. Product is immediately added with quantity 1.
+3. Owner edits quantity if necessary.
+4. Owner changes the batch if required.
+5. Owner applies a discount if applicable.
+
+### Step 5: Batch Selection
+
+If multiple batches are available:
+1. Software suggests the earliest-expiring eligible batch.
+2. Owner can accept the suggestion.
+3. Owner can manually select another eligible batch.
+
+Expired products are blocked from normal billing.
+
+### Step 6: Price and Discount Validation
+
+Software checks:
+- Available stock.
+- Minimum selling price.
+- Maximum discount limit.
+- Product pricing rules.
+
+If a sale would be below purchase cost, the software blocks it unless the owner explicitly permits the loss-making sale.
+
+### Step 7: Calculate Invoice
+
+Software automatically calculates:
+- Product totals.
+- Discounts.
+- Applicable GST.
+- Invoice subtotal.
+- Final invoice amount.
+
+### Step 8: Proceed to Payment
+
+Payment screen displays large payment options.
+
+Available methods:
+- Cash.
+- UPI.
+- Bank transfer.
+- Udhaar.
+
+Owner selects the payment method and enters the amount received.
+
+For UPI, transaction/reference details can be entered manually.
+
+### Step 9: Partial Payment
+
+If the customer pays less than the invoice amount:
+1. Software calculates the remaining balance.
+2. Owner's configured partial-payment behaviour is applied.
+3. Remaining amount is recorded as Udhaar when applicable.
+
+### Step 10: Complete Invoice
+
+Owner confirms the bill.
+
+Software:
+- Generates invoice number.
+- Saves the transaction.
+- Reduces the selected batch stock.
+- Updates customer balance.
+- Updates sales reports.
+- Saves the invoice PDF in the customer profile.
+- Sends the invoice to the printing process.
+
+### Step 11: Share Invoice
+
+Owner can:
+- Print.
+- Save or open PDF.
+- Share through WhatsApp.
+- Share through Email.
+- Share through Bluetooth.
+
+Invoice language can be selected independently.
+
+**Expected result:** A completed invoice is saved, stock is updated and payment/Udhaar records are accurate.
+
+---
+
+# 6. WORKFLOW: RECORDING CUSTOMER REPAYMENT
+
+## Objective
+Record a farmer's repayment against existing outstanding Udhaar.
+
+### Step 1: Open Udhaar
+1. Owner opens Udhaar.
+2. Searches for the customer.
+
+### Step 2: Open Customer Account
+
+Software displays:
+- Previous balance.
+- Outstanding invoices.
+- Previous payments.
+- Total outstanding.
+
+### Step 3: Record Payment
+
+Owner enters:
+- Amount received.
+- Payment method.
+- Payment reference, where applicable.
+
+### Step 4: Allocate Payment
+
+Default behaviour:
+- Apply payment to the oldest outstanding invoice first.
+
+Owner can:
+- Accept FIFO allocation.
+- Manually select an invoice.
+- Split the payment across multiple invoices.
+
+### Step 5: Save Payment
+
+Software:
+- Records payment.
+- Updates outstanding balance.
+- Updates invoice balances.
+- Preserves payment allocation history.
+
+### Step 6: Generate Receipt
+
+Software generates a payment receipt.
+
+Owner can:
+- Print.
+- Save PDF.
+- Share through WhatsApp.
+- Share through Email.
+- Share through Bluetooth.
+
+**Expected result:** Customer outstanding is updated and payment history remains complete.
+
+---
+
+# 7. WORKFLOW: SENDING UDHAAR REMINDERS
+
+## Objective
+Make it easier for the owner to remind customers about pending payments.
+
+### Step 1: Open Udhaar
+Owner opens the overdue customer list.
+
+### Step 2: Select Customer
+Owner opens the customer account.
+
+### Step 3: Review Outstanding
+
+Software displays:
+- Outstanding amount.
+- Relevant invoice details.
+- Due date.
+- Overdue duration.
+
+### Step 4: Prepare Reminder
+
+Software suggests a WhatsApp reminder message.
+
+Example:
+
+"Namaskar, your pending payment at our shop is ₹2,500. Please contact us regarding the payment. Thank you."
+
+### Step 5: Review and Send
+
+1. Owner reviews the message.
+2. Owner selects WhatsApp.
+3. WhatsApp opens with the prepared message.
+4. Owner manually sends it.
+
+**Expected result:** The owner can send a reminder without manually preparing the entire message.
+
+---
+
+# 8. WORKFLOW: RECEIVING PURCHASES FROM SUPPLIERS
+
+## Objective
+Record products received from suppliers and update inventory correctly.
+
+### Step 1: Open Purchases
+
+Owner selects:
+- Direct Purchase Entry, or
+- Existing Purchase Order.
+
+### Step 2: Select Supplier
+
+Owner selects an existing supplier or creates a new supplier profile.
+
+### Step 3: Enter Supplier Invoice
+
+Enter:
+- Invoice number.
+- Invoice date.
+- Products.
+- Quantities.
+- Purchase prices.
+- Taxes.
+- Total amount.
+- Payment details.
+
+### Step 4: Enter Batch Details
+
+Where applicable:
+- Batch number.
+- Manufacturing date.
+- Expiry date.
+- Received quantity.
+- Purchase price.
+
+### Step 5: Record Actual Delivery
+
+If the supplier delivers fewer products than ordered:
+1. Enter the actual received quantity.
+2. Keep the remaining quantity pending.
+3. Do not add undelivered quantities to available stock.
+
+### Step 6: Record Supplier Payment
+
+Owner records:
+- Amount paid.
+- Payment method.
+- Reference details, where applicable.
+- Remaining supplier balance.
+
+Partial and full payments are supported.
+
+### Step 7: Confirm Purchase
+
+Software:
+- Saves purchase invoice.
+- Updates inventory.
+- Adds received batch quantities.
+- Updates supplier outstanding.
+- Preserves purchase-price history.
+
+**Expected result:** Stock and supplier balances reflect actual goods received and payments made.
+
+---
+
+# 9. WORKFLOW: RETURNING PRODUCTS TO A SUPPLIER
+
+## Objective
+Record products returned to a supplier and maintain accurate inventory and supplier balances.
+
+### Step 1: Open Supplier Profile
+Owner opens the supplier record.
+
+### Step 2: Start Purchase Return
+Owner selects Purchase Return.
+
+### Step 3: Select Products
+
+Select:
+- Product.
+- Original batch.
+- Return quantity.
+
+### Step 4: Enter Return Details
+
+Enter:
+- Return reason.
+- Quantity.
+- Supplier reference.
+- Applicable adjustment information.
+
+### Step 5: Confirm Return
+
+Software:
+- Reduces the relevant stock.
+- Preserves batch history.
+- Records supplier credit.
+- Adjusts supplier outstanding or payment records as applicable.
+
+**Expected result:** Supplier return is recorded without losing the original purchase history.
+
+---
+
+# 10. WORKFLOW: CUSTOMER PRODUCT RETURN
+
+## Objective
+Handle returned products without accidentally making damaged or expired goods saleable.
+
+### Step 1: Open Original Invoice
+Owner searches for the customer's invoice.
+
+### Step 2: Select Return
+Owner selects full or partial return.
+
+### Step 3: Select Product and Batch
+
+Identify:
+- Returned product.
+- Original batch.
+- Return quantity.
+
+### Step 4: Enter Return Details
+
+Enter:
+- Return reason.
+- Product condition.
+- Refund or Udhaar adjustment preference.
+
+### Step 5: Determine Stock Treatment
+
+Owner classifies returned goods as:
+- Saleable.
+- Damaged.
+- Expired.
+- Unsaleable.
+
+Only eligible saleable stock can return to normal available inventory.
+
+### Step 6: Confirm
+
+Software:
+- Records return.
+- Adjusts customer balance.
+- Records refund where applicable.
+- Updates stock.
+- Preserves original invoice and return history.
+
+**Expected result:** Customer balance and inventory reflect the return accurately.
+
+---
+
+# 11. WORKFLOW: MANAGING LOW STOCK
+
+## Objective
+Help the owner identify products that need replenishment.
+
+### Step 1: Dashboard Alert
+
+Owner sees Low-Stock Products alert.
+
+### Step 2: Open Alert
+
+Software opens the low-stock list.
+
+### Step 3: Review Products
+
+Display:
+- Product name.
+- Current stock.
+- Minimum stock.
+- Recent sales.
+- Suggested reorder quantity.
+
+### Step 4: Prepare Purchase List
+
+Owner selects products for replenishment.
+
+### Step 5: Create Purchase Order
+
+Owner selects supplier and prepares a purchase order.
+
+The software does not automatically send an order.
+
+**Expected result:** Owner can prepare replenishment orders based on stock conditions.
+
+---
+
+# 12. WORKFLOW: MANAGING EXPIRING AND EXPIRED STOCK
+
+## Objective
+Prevent expired products from being sold and help reduce stock losses.
+
+### Step 1: Open Expiry Alert
+
+Owner selects Products Nearing Expiry.
+
+### Step 2: Review Batch List
+
+Display:
+- Product.
+- Batch number.
+- Expiry date.
+- Remaining quantity.
+- Stock value.
+
+### Step 3: Take Action
+
+Owner can:
+- Review the batch.
+- Contact supplier regarding return.
+- Mark stock as damaged or expired.
+- Record disposal or other relevant treatment.
+
+### Step 4: Block Expired Stock
+
+Expired products cannot be added to normal billing.
+
+**Expected result:** Expiry-related inventory is visible and controlled.
+
+---
+
+# 13. WORKFLOW: STOCK AUDIT AND ADJUSTMENT
+
+## Objective
+Compare physical stock with software records.
+
+### Step 1: Open Stock Audit
+
+Owner selects:
+- All products, or
+- A specific category.
+
+### Step 2: Enter Physical Quantity
+
+Owner counts products and enters actual quantities.
+
+### Step 3: Compare Quantities
+
+Software calculates:
+- System quantity.
+- Physical quantity.
+- Shortage.
+- Excess.
+
+### Step 4: Review Differences
+
+Owner reviews discrepancies.
+
+### Step 5: Confirm Adjustments
+
+Software updates stock and preserves adjustment history.
+
+**Expected result:** Software inventory matches the confirmed physical count.
+
+---
+
+# 14. WORKFLOW: RECORDING BUSINESS EXPENSES
+
+## Objective
+Record shop expenses without making expense entry complicated.
+
+### Step 1: Open Expenses
+Owner opens the Expenses module.
+
+### Step 2: Enter Expense
+
+Owner enters:
+- Amount.
+- Category.
+
+Optional supporting information:
+- Date.
+- Description.
+- Payment method.
+
+### Step 3: Save
+
+Software:
+- Records the expense.
+- Updates expense reports.
+- Updates cash calculations if paid in cash.
+
+**Expected result:** Expense information is available for business reporting.
+
+---
+
+# 15. WORKFLOW: DAILY CASH SUMMARY
+
+## Objective
+Help the owner understand daily cash movement.
+
+### Step 1: Open Daily Summary
+
+Software calculates:
+- Cash sales.
+- Cash repayments.
+- Cash refunds.
+- Recorded cash expenses.
+- Personal cash withdrawals.
+
+### Step 2: Review Expected Cash
+
+Software displays expected cash balance.
+
+### Step 3: Optional Physical Cash Count
+
+Owner may enter actual cash counted.
+
+Software compares actual and expected cash and displays any shortage or excess.
+
+**Expected result:** Owner can review cash movement and identify discrepancies.
+
+---
+
+# 16. WORKFLOW: GENERATING BUSINESS REPORTS
+
+## Objective
+Allow the owner to understand shop performance.
+
+### Step 1: Open Reports
+
+Owner selects a report category:
+- Sales.
+- Inventory.
+- Customers.
+- Suppliers.
+- Expenses.
+- Profitability.
+
+### Step 2: Select Date Range
+
+Choose:
+- Today.
+- Yesterday.
+- This week.
+- This month.
+- Custom date range.
+
+### Step 3: View Results
+
+Software displays the selected report.
+
+### Step 4: Compare Periods
+
+Owner can compare:
+- Previous day.
+- Previous week.
+- Previous month.
+- Custom date ranges.
+
+### Step 5: Export
+
+Owner selects:
+- PDF.
+- Excel.
+- CSV.
+
+**Expected result:** Owner receives useful business information in readable and exportable formats.
+
+---
+
+# 17. WORKFLOW: ANDROID DEVICE PAIRING
+
+## Objective
+Connect the owner's Android phone to the Windows application.
+
+### Step 1: Open Connected Devices
+
+Owner opens Settings on Windows.
+
+### Step 2: Generate Pairing QR Code
+
+Windows displays a pairing QR code.
+
+### Step 3: Scan QR Code
+
+Owner opens the Android app and scans the code.
+
+### Step 4: Confirm Pairing
+
+Windows asks the owner to confirm the new device.
+
+### Step 5: Secure the Android App
+
+Owner configures:
+- PIN.
+- Biometric unlocking, where supported.
+
+### Step 6: Initial Data Sync
+
+Android receives authorized business information over local Wi-Fi.
+
+**Expected result:** The owner's phone can monitor business information.
+
+---
+
+# 18. WORKFLOW: ANDROID BUSINESS MONITORING
+
+## Objective
+Allow the owner to monitor shop performance without using the Windows computer.
+
+### Step 1: Open Android App
+
+Owner unlocks the application.
+
+### Step 2: View Dashboard
+
+Display:
+- Sales.
+- Cash received.
+- Udhaar outstanding.
+- Inventory alerts.
+- Supplier dues.
+- Expenses.
+
+### Step 3: Open Detailed Information
+
+Owner can inspect:
+- Customer accounts.
+- Product availability.
+- Payment history.
+- Supplier balances.
+- Reports.
+
+### Step 4: Automatic Refresh
+
+While connected to local Wi-Fi:
+- Refresh approximately every five minutes.
+- Allow manual refresh.
+- Show the last-updated time.
+
+### Step 5: Disconnection
+
+If Windows is unavailable:
+- Display cached information.
+- Show last synchronization time.
+- Display offline status.
+- Disable unavailable live information.
+
+Android remains read-only.
+
+**Expected result:** Owner can monitor the shop through the local network.
+
+---
+
+# 19. WORKFLOW: BACKUP CREATION
+
+## Objective
+Protect business records against computer failure.
+
+### Step 1: Open Backup
+
+Owner opens Settings → Backup and Recovery.
+
+### Step 2: Select Backup Location
+
+Choose:
+- USB drive.
+- External drive.
+- Another selected folder.
+
+### Step 3: Enter Backup Password
+
+Owner creates or enters the backup password.
+
+### Step 4: Create Backup
+
+Software:
+- Collects business records.
+- Encrypts the backup.
+- Saves the backup file.
+- Displays completion confirmation.
+
+### Step 5: Store Backup Safely
+
+Software recommends maintaining a copy outside the main computer.
+
+**Expected result:** Owner has a protected backup of business records.
+
+---
+
+# 20. WORKFLOW: RESTORING BUSINESS DATA
+
+## Objective
+Recover shop operations after computer failure or data loss.
+
+### Step 1: Install Software
+
+Owner installs the software on a replacement Windows computer.
+
+### Step 2: Open Restore
+
+Owner selects Restore from Backup.
+
+### Step 3: Select Backup File
+
+Choose the previously saved backup.
+
+### Step 4: Enter Password
+
+Enter the backup password.
+
+### Step 5: Verify Backup
+
+Software checks backup integrity and compatibility.
+
+### Step 6: Review Restoration
+
+Software displays the business information that will be restored.
+
+### Step 7: Confirm Restoration
+
+Software restores:
+- Products.
+- Stock.
+- Batches.
+- Customers.
+- Udhaar.
+- Sales.
+- Payments.
+- Suppliers.
+- Purchases.
+- Expenses.
+- Settings.
+- History.
+
+### Step 8: Verify Data
+
+Owner checks recovered business information.
+
+### Step 9: Reconnect Android
+
+Owner pairs or reconnects authorized Android devices.
+
+**Expected result:** The business can resume operations using recovered data.
+
+---
+
+# 21. WORKFLOW: TRIAL EXPIRY AND LICENSE ACTIVATION
+
+## Trial Expiry
+
+1. The 15-day trial period ends.
+2. Software switches to read-only mode.
+3. Owner can view business records.
+4. Owner can export available records.
+5. New transactions cannot be created.
+6. Existing records remain preserved.
+
+## License Activation
+
+1. Owner purchases the software license.
+2. Opens license activation.
+3. Connects to the internet.
+4. Activates the license.
+5. Software confirms activation.
+6. Normal offline operation resumes.
+
+No periodic online verification is required.
+
+## Maintenance Expiry
+
+When annual maintenance expires:
+- Existing software continues working.
+- Business records remain accessible.
+- Maintenance updates stop.
+- Official technical support stops until renewal.
+
+---
+
+# 22. WORKFLOW: SOFTWARE UPDATES
+
+1. Software checks for updates when internet is available.
+2. Update notification appears.
+3. Owner views update details.
+4. Software explains the changes and fixes.
+5. Owner decides whether to install.
+6. Software recommends a backup before major updates.
+7. Owner can postpone installation.
+
+Normal business operations must not depend on installing an update.
+
+---
+
+# 23. WORKFLOW: POWER FAILURE OR UNEXPECTED SHUTDOWN
+
+## Objective
+Protect unfinished work and prevent duplicate transactions.
+
+When an unexpected shutdown occurs:
+
+1. Software must recover the last safe saved state.
+2. Unfinished bills must be recoverable.
+3. Transactions must be checked for completion status.
+4. Incomplete or uncertain transactions must be identified.
+5. Duplicate invoice creation must be prevented.
+6. Duplicate payment recording must be prevented.
+7. Owner must be informed if an action needs confirmation.
+
+**Expected result:** The owner can safely resume operations without silently losing completed transactions.
+
+---
+
+# 24. WORKFLOW: MULTIPLE SHOP LOCATIONS
+
+Each location operates independently.
+
+For each location:
+- Separate database.
+- Separate products and inventory.
+- Separate customer records.
+- Separate sales and purchases.
+- Separate settings.
+- Separate backups.
+
+When stock moves between locations:
+
+1. Source location creates a transfer document.
+2. Products are selected by batch and quantity.
+3. Dispatch is recorded.
+4. Destination records actual received quantity.
+5. Shortages are recorded.
+6. Both locations preserve the transfer history.
+
+There is no central cloud-synchronized dashboard in Version 1.0.
+
+---
+
+# 25. WORKFLOW: DATA IMPORT FROM AN EXISTING SYSTEM
+
+## Objective
+Help a retailer move from notebooks, spreadsheets or another billing application.
+
+### Step 1: Download Excel Templates
+
+Owner selects the required templates:
+- Products.
+- Opening stock.
+- Customers.
+- Udhaar balances.
+- Suppliers.
+- Sales invoices.
+- Purchase records.
+- Payment history.
+
+### Step 2: Fill Existing Information
+
+Owner enters existing business records.
+
+### Step 3: Import File
+
+Owner uploads the completed spreadsheet.
+
+### Step 4: Validate
+
+Software identifies:
+- Missing required values.
+- Invalid quantities.
+- Duplicate records.
+- Incorrect formats.
+- Inconsistent references.
+
+### Step 5: Review
+
+Owner reviews import results.
+
+### Step 6: Confirm Import
+
+Software imports approved records.
+
+**Expected result:** Existing business records are migrated with validation and owner approval.
+
+---
+
+# 26. GENERAL WORKFLOW RULES
+
+All workflows must follow these principles:
+
+1. Important financial transactions must be saved reliably.
+2. Completed invoices must not be silently overwritten.
+3. Stock changes must be traceable.
+4. Payments must not be duplicated.
+5. Customer balances must be recalculated correctly.
+6. Purchase orders must not increase stock before actual receiving.
+7. Expired stock must not enter normal billing.
+8. Android must remain read-only.
+9. Offline operations must continue on Windows.
+10. Owner confirmation must be requested for important actions.
+11. Routine actions should not create unnecessary confirmation interruptions.
+12. Business records must remain exportable.
+
+**End of Document 03.**

@@ -1,0 +1,389 @@
+# Document 9: Phased Development Roadmap
+
+**Product:** AgriMunim  
+**Release target:** Version 1.0  
+**Approach:** Build, test, pilot, improve and release.
+
+## 1. Development objective
+
+Deliver a reliable agricultural shop-management application that works offline and supports the complete daily business workflow.
+
+The first release includes:
+
+- Windows desktop application.
+- Local database.
+- GST-capable billing.
+- Stock and batch tracking.
+- Customer Udhaar.
+- Purchases and suppliers.
+- Expenses.
+- Reports.
+- Backup and restore.
+- Android owner companion.
+- License and trial management.
+
+AI Sahayak is deferred.
+
+## 2. Development principles
+
+1. Complete the documentation before coding.
+2. Build the foundation before advanced screens.
+3. Test business calculations before real transactions.
+4. Never use demo data as proof of working functionality.
+5. Test offline behaviour from the beginning.
+6. Keep backup and recovery a release requirement.
+7. Pilot with one or two agricultural shops before general launch.
+8. Fix critical reliability problems before adding new features.
+
+## 3. Phase 0 — Documentation and planning
+
+**Goal:** Finalize the product requirements before implementation.
+
+Activities:
+
+- Review all ten documents.
+- Resolve open business-rule decisions.
+- Confirm GST requirements with a qualified professional.
+- Finalize costing and profit calculation rules.
+- Confirm supported hardware and Windows version.
+- Confirm printer requirements.
+- Finalize technology choices.
+- Define release acceptance criteria.
+
+Deliverables:
+
+- Approved product specification.
+- Final business rules.
+- Final technical architecture.
+- Development task list.
+- Test plan.
+
+**Exit condition:** No unresolved high-impact decision that would change the core database or billing design.
+
+## 4. Phase 1 — Application foundation
+
+**Goal:** Build the working application structure.
+
+Activities:
+
+- Windows application shell.
+- Navigation and global layout.
+- Local database setup.
+- Business profile.
+- First-launch wizard.
+- Owner PIN access.
+- Language framework.
+- Application settings.
+- Error logging.
+
+Deliverables:
+
+- Installable development build.
+- Working setup wizard.
+- Local database.
+- Navigation between initial screens.
+
+**Exit condition:** Application installs, launches, saves business settings and reopens reliably.
+
+## 5. Phase 2 — Products and inventory
+
+**Goal:** Build the product and stock foundation.
+
+Activities:
+
+- Product categories.
+- Product catalogue.
+- Manual product creation.
+- Product search.
+- Product units and conversions.
+- Batch management.
+- Opening stock.
+- Stock movements.
+- Stock adjustments.
+- Low-stock alerts.
+- Expiry alerts.
+- Stock audit.
+- Damaged and expired stock.
+
+Deliverables:
+
+- Working product management.
+- Batch-wise inventory.
+- Stock reports.
+- Stock import/export foundation.
+
+**Exit condition:** Purchases, sales and adjustments can be represented accurately in stock records.
+
+## 6. Phase 3 — Customers and billing
+
+**Goal:** Build the main daily sales workflow.
+
+Activities:
+
+- Customer management.
+- Walk-in Customer account.
+- Billing screen.
+- Product search and selection.
+- Batch selection.
+- Discounts and validation.
+- Tax calculation.
+- Invoice numbering.
+- Invoice preview.
+- PDF generation.
+- Printing.
+- Held bills.
+- Invoice history.
+- Invoice cancellation and correction.
+
+Deliverables:
+
+- Complete billing workflow.
+- Printable invoices.
+- Invoice history.
+- Stock deduction after successful sales.
+
+**Exit condition:** A complete sale updates invoice, payment, customer balance and stock consistently.
+
+## 7. Phase 4 — Payments and Udhaar
+
+**Goal:** Complete customer credit and collection management.
+
+Activities:
+
+- Cash, UPI and bank payment recording.
+- Split payments.
+- Partial payments.
+- Udhaar balances.
+- Payment allocation.
+- Customer statements.
+- Repayment history.
+- WhatsApp reminder preparation.
+- Payment receipts.
+- Overdue notifications.
+
+Deliverables:
+
+- Complete Udhaar module.
+- Payment and repayment history.
+- Customer statements and receipts.
+
+**Exit condition:** Partial payments, adjustments and customer balances reconcile correctly.
+
+## 8. Phase 5 — Purchases and suppliers
+
+**Goal:** Manage incoming stock and supplier liabilities.
+
+Activities:
+
+- Supplier management.
+- Purchase entry.
+- Purchase orders.
+- Partial receiving.
+- Batch creation from purchases.
+- Purchase price history.
+- Supplier payments.
+- Supplier outstanding balances.
+- Supplier returns.
+- Purchase reports.
+
+Deliverables:
+
+- Complete purchase workflow.
+- Supplier statements.
+- Supplier payment history.
+- Purchase return workflow.
+
+**Exit condition:** Purchase receiving, supplier payments and returns update stock and balances consistently.
+
+## 9. Phase 6 — Expenses, dashboard and reports
+
+**Goal:** Give the owner a useful overview of business performance.
+
+Activities:
+
+- Expense recording.
+- Custom expense categories.
+- Personal cash withdrawals.
+- Cash position calculation.
+- Dashboard cards.
+- Sales charts.
+- Business Alerts & Action Centre.
+- Sales reports.
+- Stock reports.
+- Purchase reports.
+- Customer and supplier reports.
+- Export to PDF, Excel and CSV.
+
+Deliverables:
+
+- Complete dashboard.
+- Expenses module.
+- Report module.
+
+**Exit condition:** Dashboard and reports reconcile with underlying transactions.
+
+## 10. Phase 7 — Backup, recovery and licensing
+
+**Goal:** Protect the owner's business data and commercialize the software.
+
+Activities:
+
+- Encrypted manual backup.
+- Backup reminders.
+- Restore process.
+- Data export.
+- Trial registration.
+- 15-day trial.
+- License activation.
+- Maintenance status.
+- Offline license operation.
+- Replacement-computer recovery process.
+- Update notification and approval.
+
+Deliverables:
+
+- Working backup and restore.
+- Working trial and activation flow.
+- License management.
+- Update process.
+
+**Exit condition:** A complete backup can be restored and verified, and activated software works offline.
+
+## 11. Phase 8 — Android companion
+
+**Goal:** Give the owner read-only visibility into the shop.
+
+Activities:
+
+- Android app structure.
+- QR pairing.
+- Owner confirmation.
+- Secure local connection.
+- Device management.
+- Dashboard.
+- Stock view.
+- Udhaar view.
+- Customer history.
+- Supplier view.
+- Reports.
+- Notifications.
+- Local cache.
+- Last-updated timestamp.
+- Offline indicator.
+- Device revocation.
+
+Deliverables:
+
+- Android owner companion.
+- Multiple paired-device support.
+- Read-only access enforcement.
+
+**Exit condition:** Android connects over the local network, displays consistent data and cannot modify business transactions.
+
+## 12. Phase 9 — Quality assurance and pilot
+
+**Goal:** Test the complete application in realistic agricultural shops.
+
+Pilot with one or two agricultural shops.
+
+Test:
+
+- Daily billing.
+- Retail and wholesale transactions.
+- GST invoices.
+- Multiple batches.
+- Expiry handling.
+- Udhaar and repayments.
+- Purchases and supplier dues.
+- Returns and cancellations.
+- Expenses.
+- Reports.
+- Backup and restore.
+- Printer compatibility.
+- Android connection.
+- Multiple devices.
+- Internet outage.
+- Power failure recovery.
+
+Collect feedback on:
+
+- Ease of use.
+- Billing speed.
+- Language clarity.
+- Missing features.
+- Incorrect calculations.
+- Confusing screens.
+- Reliability.
+- Actual willingness to pay.
+
+Fix critical defects before release.
+
+## 13. Phase 10 — Version 1.0 launch
+
+**Goal:** Release a stable product.
+
+Activities:
+
+- Final regression testing.
+- Installer verification.
+- License verification.
+- Backup and recovery verification.
+- Documentation and help content.
+- Support process.
+- Pilot sign-off.
+- General release.
+
+Launch only when critical business operations are reliable.
+
+## 14. Future phase — AI Sahayak
+
+AI Sahayak is not part of Version 1.
+
+After pilot feedback, evaluate:
+
+- Actual user demand.
+- Agricultural answer reliability.
+- Marathi and Hindi quality.
+- Data sources.
+- Cloud or local AI costs.
+- Privacy and safety.
+- Commercial viability.
+
+Only then decide whether to begin development.
+
+## 15. Suggested priority order
+
+| Priority | Area | Reason |
+|---|---|---|
+| Critical | Database and business rules | Foundation for all records |
+| Critical | Billing and payments | Daily business operations |
+| Critical | Stock and batches | Prevent inventory errors |
+| Critical | Udhaar | Customer balances and collections |
+| High | Purchases and suppliers | Complete inventory lifecycle |
+| High | Backup and restore | Protect business data |
+| High | Reports and expenses | Business visibility |
+| High | Android companion | Required first-release feature |
+| Later | AI Sahayak | Deferred pending validation |
+
+## 16. Release acceptance criteria
+
+Version 1.0 is ready only when:
+
+1. The application installs and launches reliably.
+2. Setup and trial registration work.
+3. Billing works offline.
+4. Invoice calculations pass verified test cases.
+5. Stock and batch quantities remain consistent.
+6. Udhaar and payment allocations are correct.
+7. Purchases and supplier balances are correct.
+8. Returns and cancellations preserve history.
+9. Reports reconcile with underlying transactions.
+10. Backup and restore work.
+11. Android pairing and read-only access work.
+12. Owner can revoke Android devices.
+13. English, Marathi and Hindi are supported across required screens.
+14. Supported printers have been tested.
+15. The pilot shops can complete normal daily work.
+16. No critical data-loss or financial-calculation defect remains.
+
+**End of Document 9.**

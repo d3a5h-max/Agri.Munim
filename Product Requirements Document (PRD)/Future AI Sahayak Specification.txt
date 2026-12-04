@@ -1,0 +1,160 @@
+# Document 7: Future AI Sahayak Specification
+
+**Product:** AgriMunim  
+**Feature:** AI Sahayak  
+**Status:** Deferred — Not part of Version 1
+
+## 1. Purpose
+
+AI Sahayak is a future assistant intended to help agricultural retailers provide better information to farmers.
+
+It may help the shop owner understand crop-related questions, product information, weather conditions and agricultural guidance.
+
+The feature will only be considered after the core product has been tested with real agricultural shops.
+
+## 2. Why it is deferred
+
+AI Sahayak is excluded from the first release because:
+
+- The core billing and shop-management experience must be validated first.
+- AI operating costs must be understood.
+- Demand must be confirmed through actual shop-owner feedback.
+- Agricultural advice requires reliable and regionally relevant information.
+- Incorrect advice could cause financial or crop damage.
+
+The first release must not include AI API integrations, local AI models, AI subscriptions or AI-specific screens.
+
+## 3. Intended users
+
+Primary user:
+
+- Agricultural shop owner.
+
+Potential indirect beneficiary:
+
+- Farmer receiving information through the shop owner.
+
+The first future version should assist the shop owner rather than independently provide unrestricted advice to farmers.
+
+## 4. Potential capabilities
+
+### 4.1 Crop guidance
+
+Potential inputs:
+
+- Crop.
+- Crop growth stage.
+- Village or region.
+- Soil information, if known.
+- Symptoms reported by the farmer.
+- Relevant weather conditions.
+
+Potential output:
+
+- General crop-care guidance.
+- Possible causes of reported symptoms.
+- Suggested information to collect before making a recommendation.
+- Guidance on when expert inspection is needed.
+
+### 4.2 Product information assistant
+
+Potential questions:
+
+- What is this product used for?
+- What is its active ingredient?
+- Which crops is it registered for?
+- What precautions are listed on the label?
+- How should the shop owner explain the product's intended use?
+
+The assistant must rely on trustworthy product information and approved labels. It must not invent product uses or application instructions.
+
+### 4.3 Weather-aware guidance
+
+Potential capabilities:
+
+- Local weather context.
+- Rainfall-related precautions.
+- Weather-sensitive farm activity reminders.
+- Explanations of why weather may affect certain agricultural activities.
+
+### 4.4 Farmer question assistant
+
+The shop owner may enter a farmer's question and receive:
+
+- A plain-language explanation.
+- Follow-up questions to clarify the situation.
+- Relevant safety precautions.
+- A recommendation to consult a qualified agricultural expert when necessary.
+
+## 5. Safety requirements
+
+AI Sahayak must:
+
+1. Clearly distinguish verified information from generated suggestions.
+2. Never invent pesticide dosage or chemical application instructions.
+3. Never override a product label.
+4. Avoid diagnosing crop disease with unjustified certainty.
+5. Recommend qualified agricultural expertise for high-risk or unclear cases.
+6. Consider local crop and regional context.
+7. Explain uncertainty.
+8. Avoid presenting AI output as a guaranteed solution.
+9. Keep farmer information private.
+10. Avoid making a sale the basis for an agricultural recommendation.
+
+## 6. Data and integration
+
+Potential future information sources:
+
+- Verified product catalogue.
+- Approved product labels and documentation.
+- Weather data providers.
+- Trusted agricultural knowledge sources.
+- Public agricultural research and extension resources.
+
+Each source must be evaluated for accuracy, licensing, availability and update frequency.
+
+## 7. Future interface
+
+Potential screen elements:
+
+- Ask AI Sahayak.
+- Crop and region selection.
+- Farmer question field.
+- Relevant product information.
+- Guidance and precautions.
+- Source information.
+- Feedback action.
+
+This interface must not be built into Version 1.
+
+## 8. Cost and deployment evaluation
+
+Before development, evaluate:
+
+- Cloud AI service costs.
+- Local AI hardware requirements.
+- Internet availability in target shops.
+- Data and privacy implications.
+- Language quality in Marathi, Hindi and English.
+- Accuracy of agricultural answers.
+- Ongoing content verification costs.
+
+## 9. Validation before launch
+
+Pilot with real shop owners and evaluate:
+
+- Whether owners actually use it.
+- Which questions are most common.
+- Whether answers are understandable.
+- Whether regional-language responses are useful.
+- Whether source information is trustworthy.
+- Whether the operating cost is commercially sustainable.
+- Whether users understand the limitations.
+
+## 10. Release decision
+
+AI Sahayak should move into development only after the owner validates real demand and running costs.
+
+**Version 1 requirement:** No active AI Sahayak functionality, no AI interface, and no AI operating costs.
+
+**End of Document 7.**
